@@ -1,6 +1,17 @@
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 
+jest.mock('@constants', () => ({
+  BASE_URL: 'http://localhost:3000/',
+  ROLES: {
+    ADMIN: 'admin',
+    SUPER_ADMIN: 'superadmin',
+    USER: 'Employee',
+    RECRUITER: 'Recruiter',
+    CONTENT_WRITER: 'ContentWriter'
+  }
+}));
+
 jest.mock('@landing/components/header/header', () => ({
   __esModule: true,
   default: () => <div data-testid='landing-header'>Header</div>

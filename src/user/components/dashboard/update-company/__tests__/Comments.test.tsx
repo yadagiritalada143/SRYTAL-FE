@@ -36,9 +36,7 @@ describe('PoolCompaniesCommentsTable', () => {
     renderCommentsTable([]);
     expect(screen.getByText('No comments yet')).toBeInTheDocument();
     expect(
-      screen.getByText(
-        'Add your first comment above to start tracking updates'
-      )
+      screen.getByText('Add your first comment above to start tracking updates')
     ).toBeInTheDocument();
   });
 
@@ -58,10 +56,7 @@ describe('PoolCompaniesCommentsTable', () => {
   });
 
   it('displays plural "comments" for multiple entries', () => {
-    renderCommentsTable([
-      mockComment,
-      { ...mockComment, comment: 'Second' }
-    ]);
+    renderCommentsTable([mockComment, { ...mockComment, comment: 'Second' }]);
     expect(screen.getByText('2 comments')).toBeInTheDocument();
   });
 
@@ -85,9 +80,7 @@ describe('PoolCompaniesCommentsTable', () => {
 
   it('displays formatted date', () => {
     renderCommentsTable([mockComment]);
-    expect(
-      screen.getByText('January 20th 2024, 2:30 PM')
-    ).toBeInTheDocument();
+    expect(screen.getByText('January 20th 2024, 2:30 PM')).toBeInTheDocument();
   });
 
   it('renders mobile card view', () => {
@@ -137,7 +130,12 @@ describe('PoolCompaniesCommentsTable', () => {
   it('renders mobile view with multiple comments', () => {
     const comments = [
       mockComment,
-      { ...mockComment, comment: 'Second', updateAt: '2024-02-10T09:00:00', userId: { firstName: 'Bob', lastName: 'CEO' } }
+      {
+        ...mockComment,
+        comment: 'Second',
+        updateAt: '2024-02-10T09:00:00',
+        userId: { firstName: 'Bob', lastName: 'CEO' }
+      }
     ];
     renderCommentsTable(comments, true);
     expect(screen.getByText('#1')).toBeInTheDocument();

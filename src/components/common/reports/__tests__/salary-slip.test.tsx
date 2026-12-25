@@ -1,4 +1,4 @@
-﻿import { render, screen, waitFor, fireEvent } from '@testing-library/react';
+﻿import { render, screen } from '@testing-library/react';
 import { MantineProvider } from '@mantine/core';
 import { BrowserRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -50,11 +50,11 @@ jest.mock('../../button/CommonButton', () => ({
 }));
 
 const SalarySlipReport = require('../salary-slip').default;
-const mockUseAppTheme =
-  jest.requireMock('@hooks/use-app-theme').useAppTheme;
+const mockUseAppTheme = jest.requireMock('@hooks/use-app-theme').useAppTheme;
 const mockUseRecoilValue = jest.requireMock('recoil').useRecoilValue;
-const mockDownloadSalarySlip =
-  jest.requireMock('@services/common-services').downloadSalarySlip;
+const mockDownloadSalarySlip = jest.requireMock(
+  '@services/common-services'
+).downloadSalarySlip;
 
 const qc = new QueryClient({
   defaultOptions: { queries: { retry: false }, mutations: { retry: false } }
@@ -130,9 +130,7 @@ describe('SalarySlipReport Component', () => {
       </Wrapper>
     );
 
-    expect(
-      screen.getByText('View Salary Slip')
-    ).toBeInTheDocument();
+    expect(screen.getByText('View Salary Slip')).toBeInTheDocument();
   });
 
   it('renders idle state message', () => {
@@ -143,9 +141,7 @@ describe('SalarySlipReport Component', () => {
     );
 
     expect(screen.getByText('No Statement Selected')).toBeInTheDocument();
-    expect(
-      screen.getByText(/Select a month and click/)
-    ).toBeInTheDocument();
+    expect(screen.getByText(/Select a month and click/)).toBeInTheDocument();
   });
 
   it('shows info text about salary slips', () => {
@@ -215,4 +211,3 @@ describe('SalarySlipReport Component', () => {
     expect(screen.getByText('View Salary Slip')).toBeInTheDocument();
   });
 });
-

@@ -10,6 +10,7 @@ import {
   AssignedCourseForEmployee
 } from '@interfaces/course-assignment';
 import { ProgrammingLanguage } from '@interfaces/programming-language';
+import { SeasonalThemeConfig } from '@interfaces/seasonal-theme';
 import { sortCourseContent } from '@utils/common/course-order';
 
 export const registerEmployee = async (employeeDetails: AddEmployeeForm) => {
@@ -171,7 +172,7 @@ export const deleteEmployeePackagesByAdmin = async (
   const token = localStorage.getItem('token');
   try {
     const response = await apiClient.delete(
-      `/admin/deleteEmployeePackagesByAdmin`,
+      '/admin/deleteEmployeePackagesByAdmin',
       {
         headers: { auth_token: `Bearer ${token}` },
         data: {
@@ -194,7 +195,7 @@ export const deleteEmployeeTasksByAdmin = async (
   const token = localStorage.getItem('token');
   try {
     const response = await apiClient.delete(
-      `/admin/deleteEmployeeTaskByAdmin`,
+      '/admin/deleteEmployeeTaskByAdmin',
       {
         headers: { auth_token: `Bearer ${token}` },
         data: {
@@ -436,7 +437,7 @@ export const updateBloodGroupByAdmin = async (id: string, type: string) => {
   const token = localStorage.getItem('token');
   try {
     const response = await apiClient.put(
-      `/admin/updateBloodGroupByAdmin`,
+      '/admin/updateBloodGroupByAdmin',
       { id, type },
       {
         headers: { auth_token: token }
@@ -456,7 +457,7 @@ export const updateEmployeeRoleByAdmin = async (
   const token = localStorage.getItem('token');
   try {
     const response = await apiClient.put(
-      `/admin/updateEmployeeRoleByAdmin`,
+      '/admin/updateEmployeeRoleByAdmin',
       { id, designation },
       {
         headers: { auth_token: token }
@@ -476,7 +477,7 @@ export const updateEmploymentTypeByAdmin = async (
   const token = localStorage.getItem('token');
   try {
     const response = await apiClient.put(
-      `/admin/updateEmploymentTypeByAdmin`,
+      '/admin/updateEmploymentTypeByAdmin',
       { id, employmentType },
       {
         headers: { auth_token: token }
@@ -518,7 +519,7 @@ export const updateTaskByAdmin = async (id: string, title: string) => {
   const token = localStorage.getItem('token');
   try {
     const response = await apiClient.put(
-      `/admin/updateTaskByAdmin`,
+      '/admin/updateTaskByAdmin',
       { id, title },
       {
         headers: { auth_token: token }
@@ -622,7 +623,7 @@ export const updateEmployeePackageByAdmin = async ({
   const token = localStorage.getItem('token');
   try {
     const response = await apiClient.post(
-      `/admin/addPackageToEmployeeByAdmin`,
+      '/admin/addPackageToEmployeeByAdmin',
       { employeeId, packages },
       {
         headers: { auth_token: token }
@@ -698,7 +699,7 @@ export const updateFeedbackAttributeByAdmin = async (
   const token = localStorage.getItem('token');
   try {
     const response = await apiClient.put(
-      `/admin/updatefeedbackattributebyadmin`,
+      '/admin/updatefeedbackattributebyadmin',
       { id, name },
       {
         headers: { auth_token: token }
@@ -1003,5 +1004,16 @@ export const unassignCourse = async (courseAssignmentId: string) => {
   const response = await apiClient.delete(
     `/admin/deletecourseassignment/${courseAssignmentId}`
   );
+  return response.data;
+};
+
+export const updateSeasonalThemeByAdmin = async (
+  payload: Omit<SeasonalThemeConfig, 'scope' | 'createdAt' | 'updatedAt'>
+): Promise<{
+  success: boolean;
+  message: string;
+  seasonalTheme: SeasonalThemeConfig;
+}> => {
+  const response = await apiClient.put('/admin/updateSeasonalTheme', payload);
   return response.data;
 };

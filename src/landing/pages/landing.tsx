@@ -12,20 +12,29 @@ import { useMediaQuery } from '@mantine/hooks';
 import { Suspense } from 'react';
 import { LazySection } from '@hooks/lazy-loading';
 import ScrollToTop from '@components/common/scroll-to-top/ScrollToTop';
+import {
+  SeasonalLandingEffects,
+  WinterLandscapeDivider,
+  useSeasonalTheme
+} from '@components/common/seasonal';
 
 const Landing = () => {
   const isSmallScreen = useMediaQuery('(max-width: 768px)');
+  const { config, isSnowActive } = useSeasonalTheme();
   return (
     <div
       id='landing-root'
-      className='relative w-full min-h-screen bg-gray-900 text-white overflow-x-hidden'
+      className={`relative w-full min-h-screen bg-gray-900 text-white overflow-x-hidden ${
+        isSnowActive && config.showFrost ? 'seasonal-winter-active' : ''
+      }`}
     >
+      <SeasonalLandingEffects />
       <div className='fixed top-10 left-10 w-32 h-32 bg-purple-500 rounded-full opacity-50 animate-move1'></div>
       <div className='fixed top-20 right-10 w-40 h-40 bg-pink-500 rounded-full opacity-50 animate-move2'></div>
       <div className='fixed bottom-10 left-20 w-48 h-48 bg-blue-500 rounded-full opacity-50 animate-move3'></div>
 
       <div
-        className='flex flex-col justify-between'
+        className='relative flex flex-col justify-between'
         style={{
           backgroundImage: 'url(/wal2.jpg)',
           backgroundSize: 'cover',
@@ -37,6 +46,12 @@ const Landing = () => {
       >
         <Header />
         <Main />
+        {isSnowActive && config.showFrost && (
+          <div
+            aria-hidden='true'
+            className='seasonal-hero-mist pointer-events-none absolute inset-x-0 bottom-0 h-28 z-10'
+          />
+        )}
       </div>
 
       <div className=' py-6 w-full '>
@@ -69,6 +84,9 @@ const Landing = () => {
       </div>
 
       <div className='w-full mt-10 border-t border-slate-800/80 bg-slate-950/60'>
+        {isSnowActive && (
+          <WinterLandscapeDivider showSnowman={config.showSnowman} />
+        )}
         <Footer />
       </div>
 

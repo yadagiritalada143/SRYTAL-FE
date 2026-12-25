@@ -1,5 +1,4 @@
-import React, { useMemo } from 'react';
-import { useRecoilValue } from 'recoil';
+import React from 'react';
 import { useAppTheme } from '@hooks/use-app-theme';
 
 interface ThemeBackgroundProps {

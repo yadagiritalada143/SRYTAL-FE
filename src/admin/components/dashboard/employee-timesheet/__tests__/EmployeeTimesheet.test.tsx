@@ -1,10 +1,15 @@
-import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
+import {
+  render,
+  screen,
+  fireEvent,
+  waitFor,
+  within
+} from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { MantineProvider } from '@mantine/core';
 import { BrowserRouter } from 'react-router-dom';
 import { RecoilRoot, MutableSnapshot } from 'recoil';
 import { employeeDetailsAtom } from '@atoms/employee-atom';
-import { act } from 'react';
 
 const mockGetTimesheetData = jest.fn().mockResolvedValue([]);
 const mockSubmitTimeSheet = jest.fn().mockResolvedValue({ success: true });
@@ -40,7 +45,10 @@ jest.mock('@hooks/use-app-theme', () => ({
 
 const mockToastError = jest.fn();
 jest.mock('react-toastify', () => ({
-  toast: { success: jest.fn(), error: (...args: any[]) => mockToastError(...args) }
+  toast: {
+    success: jest.fn(),
+    error: (...args: any[]) => mockToastError(...args)
+  }
 }));
 
 jest.mock('@utils/common/toast', () => ({
@@ -51,11 +59,8 @@ jest.mock('@utils/common/toast', () => ({
 }));
 
 jest.mock('@common/style-components/buttons', () => ({
-  BackButton: (props: any) => (
-    <button
-      data-testid='back-button'
-      onClick={() => mockNavigate(-1)}
-    >
+  BackButton: () => (
+    <button data-testid='back-button' onClick={() => mockNavigate(-1)}>
       Back
     </button>
   )
@@ -80,7 +85,9 @@ jest.mock('../components/FilterSection', () => ({
 jest.mock('../components/TimesheetDataView', () => ({
   TimesheetDataView: ({ label, data, isLoading, noDataMessage }: any) => (
     <div data-testid={`timesheet-data-${label}`}>
-      <span>{label}: {data?.length || 0} items</span>
+      <span>
+        {label}: {data?.length || 0} items
+      </span>
       {isLoading && <span>loading</span>}
       {data?.length === 0 && <span>{noDataMessage}</span>}
     </div>
@@ -92,7 +99,8 @@ jest.mock('../components/TimesheetActions', () => ({
 }));
 
 jest.mock('../../update-employee/helper-functions/add-package', () => ({
-  getEmployeeInfoItems: (details: any) => details ? [{ label: 'Name', value: details.firstName }] : []
+  getEmployeeInfoItems: (details: any) =>
+    details ? [{ label: 'Name', value: details.firstName }] : []
 }));
 
 jest.mock('@common/timesheet/helper', () => ({
@@ -107,7 +115,9 @@ jest.mock('react-router-dom', () => ({
   useParams: () => ({ employeeId: 'emp123' })
 }));
 
-const { EmployeeTimesheetAdminView: EmployeeTimesheet } = require('../employee-timesheet');
+const {
+  EmployeeTimesheetAdminView: EmployeeTimesheet
+} = require('../employee-timesheet');
 
 const renderEmployeeTimesheet = (initialAtom: any = null) => {
   const initializeState = ({ set }: MutableSnapshot) => {
@@ -164,7 +174,9 @@ describe('EmployeeTimesheet Component', () => {
 
     it('renders TimesheetDataView for entries', () => {
       renderEmployeeTimesheet();
-      expect(screen.getAllByTestId(/timesheet-data-/).length).toBeGreaterThanOrEqual(1);
+      expect(
+        screen.getAllByTestId(/timesheet-data-/).length
+      ).toBeGreaterThanOrEqual(1);
     });
 
     it('renders the back button', () => {
@@ -179,7 +191,9 @@ describe('EmployeeTimesheet Component', () => {
 
     it('renders both work and leave data views', () => {
       renderEmployeeTimesheet();
-      expect(screen.getByTestId('timesheet-data-timesheets')).toBeInTheDocument();
+      expect(
+        screen.getByTestId('timesheet-data-timesheets')
+      ).toBeInTheDocument();
       expect(screen.getByTestId('timesheet-data-leaves')).toBeInTheDocument();
     });
   });
@@ -203,7 +217,9 @@ describe('EmployeeTimesheet Component', () => {
       mockGetEmployeeDetails.mockRejectedValueOnce(new Error('fail'));
       renderEmployeeTimesheet();
       await waitFor(() => {
-        expect(mockToastError).toHaveBeenCalledWith('Failed to load employee details');
+        expect(mockToastError).toHaveBeenCalledWith(
+          'Failed to load employee details'
+        );
       });
     });
 
@@ -221,7 +237,9 @@ describe('EmployeeTimesheet Component', () => {
       mockGetTimesheetData.mockRejectedValueOnce(new Error('Network error'));
       renderEmployeeTimesheet();
       await waitFor(() => {
-        expect(mockToastError).toHaveBeenCalledWith('Failed to load timesheets');
+        expect(mockToastError).toHaveBeenCalledWith(
+          'Failed to load timesheets'
+        );
       });
     });
   });

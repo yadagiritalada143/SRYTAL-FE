@@ -5,6 +5,7 @@ import { ModalsProvider } from '@mantine/modals';
 import { useAppTheme } from '@hooks/use-app-theme';
 import PremiumLoader from '@components/common/loaders/PremiumLoader';
 import ErrorBoundary from '@components/common/error-boundary/ErrorBoundary';
+import { SeasonalThemeProvider } from '@components/common/seasonal';
 
 const Landing = lazy(() => import('@landing/pages/landing'));
 const AdminRoutes = lazy(() => import('./routes/admin'));
@@ -21,30 +22,32 @@ const App: React.FC = () => {
       forceColorScheme={isDarkTheme ? 'dark' : 'light'}
     >
       <ModalsProvider>
-        <ErrorBoundary>
-          <Router
-            future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
-          >
-            <Suspense
-              fallback={<PremiumLoader label='SRYTAL' minHeight='100vh' />}
+        <SeasonalThemeProvider>
+          <ErrorBoundary>
+            <Router
+              future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
             >
-              <Routes>
-                <Route path='/' element={<Landing />} />
+              <Suspense
+                fallback={<PremiumLoader label='SRYTAL' minHeight='100vh' />}
+              >
+                <Routes>
+                  <Route path='/' element={<Landing />} />
 
-                <Route
-                  path='/:organization/admin/*'
-                  element={<AdminRoutes />}
-                />
-                <Route
-                  path='/:organization/employee/*'
-                  element={<EmployeeRoutes />}
-                />
-                <Route path='/superadmin/*' element={<SuperAdminRoutes />} />
-                <Route path='/*' element={<CommonForgetPassword />} />
-              </Routes>
-            </Suspense>
-          </Router>
-        </ErrorBoundary>
+                  <Route
+                    path='/:organization/admin/*'
+                    element={<AdminRoutes />}
+                  />
+                  <Route
+                    path='/:organization/employee/*'
+                    element={<EmployeeRoutes />}
+                  />
+                  <Route path='/superadmin/*' element={<SuperAdminRoutes />} />
+                  <Route path='/*' element={<CommonForgetPassword />} />
+                </Routes>
+              </Suspense>
+            </Router>
+          </ErrorBoundary>
+        </SeasonalThemeProvider>
       </ModalsProvider>
     </MantineProvider>
   );

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import {
   Container,
   Paper,
@@ -32,17 +32,6 @@ import { userDetailsAtom } from '@atoms/user';
 import { downloadSalarySlip } from '@services/common-services';
 import { CommonButton } from '../button/CommonButton';
 
-// ─── API ─────────────────────────────────────────────────────────────────────
-
-interface SalarySlipResponse {
-  success: boolean;
-  message: string;
-  data?: {
-    downloadUrl: string;
-    fileName: string;
-  };
-}
-
 type FetchState = 'idle' | 'loading' | 'success' | 'not_found' | 'error';
 
 const MONTH_ABBR = [
@@ -67,7 +56,7 @@ const SalarySlipReport = () => {
   const [fetchState, setFetchState] = useState<FetchState>('idle');
   const [errorMessage, setErrorMessage] = useState<string>('');
 
-  const { themeConfig: currentThemeConfig, organizationConfig } = useAppTheme();
+  const { themeConfig: currentThemeConfig } = useAppTheme();
   const isMobile = useMediaQuery('(max-width: 768px)');
   const user = useRecoilValue(userDetailsAtom);
 

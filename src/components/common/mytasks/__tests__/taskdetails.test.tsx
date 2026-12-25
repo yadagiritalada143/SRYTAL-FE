@@ -45,7 +45,7 @@ jest.mock('react-toastify', () => ({
 }));
 
 jest.mock('@utils/common/constants', () => ({
-  organizationEmployeeUrls: jest.fn((org) => `/${org}/employee`)
+  organizationEmployeeUrls: jest.fn(org => `/${org}/employee`)
 }));
 
 jest.mock('../../button/CommonButton', () => ({
@@ -69,8 +69,7 @@ jest.mock('moment-timezone', () => {
 const TaskDetail = require('../taskdetails').default;
 const mockUseParams = jest.requireMock('react-router-dom').useParams;
 const mockUseNavigate = jest.requireMock('react-router-dom').useNavigate;
-const mockUseAppTheme =
-  jest.requireMock('@hooks/use-app-theme').useAppTheme;
+const mockUseAppTheme = jest.requireMock('@hooks/use-app-theme').useAppTheme;
 
 const qc = new QueryClient({
   defaultOptions: { queries: { retry: false }, mutations: { retry: false } }
@@ -97,12 +96,10 @@ describe('TaskDetail Component', () => {
     localStorage.clear();
     Element.prototype.scrollIntoView = jest.fn();
     taskState = null;
-    mockSetTask = jest.fn((value) => {
+    mockSetTask = jest.fn(value => {
       taskState = typeof value === 'function' ? value(taskState) : value;
     });
-    const mockUseRecoilState = jest
-      .requireMock('recoil')
-      .useRecoilState;
+    const mockUseRecoilState = jest.requireMock('recoil').useRecoilState;
     mockUseRecoilState.mockImplementation(() => [taskState, mockSetTask]);
     mockNavigate = jest.fn();
     mockUseNavigate.mockReturnValue(mockNavigate);
@@ -123,7 +120,7 @@ describe('TaskDetail Component', () => {
     jest.useRealTimers();
   });
 
-it('shows loading state initially', () => {
+  it('shows loading state initially', () => {
     const { container } = render(
       <Wrapper>
         <TaskDetail />
@@ -140,18 +137,16 @@ it('shows loading state initially', () => {
       </Wrapper>
     );
 
-    act(() => { jest.advanceTimersByTime(1000); });
+    act(() => {
+      jest.advanceTimersByTime(1000);
+    });
 
     await waitFor(() => {
-      expect(
-        screen.getByText('Html & CSS for Beginners')
-      ).toBeInTheDocument();
+      expect(screen.getByText('Html & CSS for Beginners')).toBeInTheDocument();
     });
 
     expect(
-      screen.getByText(
-        'Learn HTML & CSS from scratch with hands-on projects'
-      )
+      screen.getByText('Learn HTML & CSS from scratch with hands-on projects')
     ).toBeInTheDocument();
     expect(screen.getByText('5 lessons')).toBeInTheDocument();
     expect(screen.getByText('3h 20m')).toBeInTheDocument();
@@ -164,16 +159,16 @@ it('shows loading state initially', () => {
       </Wrapper>
     );
 
-    act(() => { jest.advanceTimersByTime(1000); });
+    act(() => {
+      jest.advanceTimersByTime(1000);
+    });
 
     await waitFor(() => {
       expect(screen.getByText('Course Progress')).toBeInTheDocument();
     });
 
     expect(screen.getByText('In Progress')).toBeInTheDocument();
-    expect(
-      screen.getByText('0 of 5 lessons completed')
-    ).toBeInTheDocument();
+    expect(screen.getByText('0 of 5 lessons completed')).toBeInTheDocument();
     expect(screen.getByTestId('progress-bar')).toBeInTheDocument();
   });
 
@@ -184,9 +179,11 @@ it('shows loading state initially', () => {
       </Wrapper>
     );
 
-    act(() => { jest.advanceTimersByTime(1000); });
+    act(() => {
+      jest.advanceTimersByTime(1000);
+    });
 
-await waitFor(() => {
+    await waitFor(() => {
       expect(screen.getByText(/1\. Introduction/)).toBeInTheDocument();
     });
 
@@ -200,9 +197,11 @@ await waitFor(() => {
       </Wrapper>
     );
 
-    act(() => { jest.advanceTimersByTime(1000); });
+    act(() => {
+      jest.advanceTimersByTime(1000);
+    });
 
-await waitFor(() => {
+    await waitFor(() => {
       expect(screen.getByText(/1\. Introduction/)).toBeInTheDocument();
     });
 
@@ -220,7 +219,9 @@ await waitFor(() => {
       </Wrapper>
     );
 
-    act(() => { jest.advanceTimersByTime(1000); });
+    act(() => {
+      jest.advanceTimersByTime(1000);
+    });
 
     await waitFor(() => {
       expect(screen.getByTestId('back-button')).toBeInTheDocument();
@@ -232,7 +233,7 @@ await waitFor(() => {
     );
   });
 
-it('shows no task found when task is null after loading', async () => {
+  it('shows no task found when task is null after loading', async () => {
     mockSetTask.mockImplementation(() => {});
 
     render(
@@ -241,7 +242,9 @@ it('shows no task found when task is null after loading', async () => {
       </Wrapper>
     );
 
-    act(() => { jest.advanceTimersByTime(1000); });
+    act(() => {
+      jest.advanceTimersByTime(1000);
+    });
 
     await waitFor(() => {
       expect(screen.getByText('No task found')).toBeInTheDocument();
@@ -255,7 +258,9 @@ it('shows no task found when task is null after loading', async () => {
       </Wrapper>
     );
 
-    act(() => { jest.advanceTimersByTime(1000); });
+    act(() => {
+      jest.advanceTimersByTime(1000);
+    });
 
     await waitFor(() => {
       expect(screen.getByText('Mark as Completed')).toBeInTheDocument();
@@ -276,7 +281,9 @@ it('shows no task found when task is null after loading', async () => {
       </Wrapper>
     );
 
-    act(() => { jest.advanceTimersByTime(1000); });
+    act(() => {
+      jest.advanceTimersByTime(1000);
+    });
 
     await waitFor(() => {
       expect(screen.getByText('Resume Course')).toBeInTheDocument();
@@ -297,13 +304,12 @@ it('shows no task found when task is null after loading', async () => {
       </Wrapper>
     );
 
-    act(() => { jest.advanceTimersByTime(1000); });
+    act(() => {
+      jest.advanceTimersByTime(1000);
+    });
 
     await waitFor(() => {
-      expect(
-        screen.getByText('Welcome to the Course')
-      ).toBeInTheDocument();
+      expect(screen.getByText('Welcome to the Course')).toBeInTheDocument();
     });
   });
 });
-

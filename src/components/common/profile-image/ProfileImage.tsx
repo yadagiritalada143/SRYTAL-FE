@@ -9,11 +9,7 @@ import { userDetailsAtom } from '@atoms/user';
 
 const ProfileImage = () => {
   const user = useRecoilValue(userDetailsAtom);
-  const {
-    data: imageBlob,
-    isLoading: isFetching,
-    isError
-  } = useGetProfileImage();
+  const { data: imageBlob, isLoading: isFetching } = useGetProfileImage();
   const { mutateAsync: uploadImage, isPending: isUploading } =
     useUploadProfileImage();
   const { showSuccessToast, showErrorToast } = useCustomToast();

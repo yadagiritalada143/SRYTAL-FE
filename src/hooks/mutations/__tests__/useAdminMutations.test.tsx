@@ -2,6 +2,17 @@ import { renderHook, act, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import React from 'react';
 
+jest.mock('@constants', () => ({
+  BASE_URL: 'http://localhost:3000/',
+  ROLES: {
+    ADMIN: 'admin',
+    SUPER_ADMIN: 'superadmin',
+    USER: 'Employee',
+    RECRUITER: 'Recruiter',
+    CONTENT_WRITER: 'ContentWriter'
+  }
+}));
+
 jest.mock('@services/admin-services', () => {
   const mockRegisterEmployee = jest.fn();
   const mockRegisterPackage = jest.fn();

@@ -44,7 +44,7 @@ export const GenerateOfferletterBySuperAdmin = async (
 ) => {
   try {
     const response = await apiClient.post(
-      `/superadmin/generateofferletter`,
+      '/superadmin/generateofferletter',
       data,
       { responseType: 'blob' }
     );

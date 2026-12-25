@@ -90,10 +90,7 @@ describe('useCommonQueries', () => {
     it('does not fetch when enabled is false', async () => {
       const { wrapper } = createWrapper();
 
-      const { result } = renderHook(
-        () => useGetOrganizationConfig('acme', false),
-        { wrapper }
-      );
+      renderHook(() => useGetOrganizationConfig('acme', false), { wrapper });
 
       expect(commonService().getOrganizationConfig).not.toHaveBeenCalled();
     });
@@ -101,7 +98,7 @@ describe('useCommonQueries', () => {
     it('does not fetch when the org name is an empty string', async () => {
       const { wrapper } = createWrapper();
 
-      const { result } = renderHook(() => useGetOrganizationConfig(''), {
+      renderHook(() => useGetOrganizationConfig(''), {
         wrapper
       });
 
@@ -137,10 +134,9 @@ describe('useCommonQueries', () => {
     it('does not fetch when enabled is false', async () => {
       const { wrapper } = createWrapper();
 
-      const { result } = renderHook(
-        () => useGetTimesheetData(start, end, 'emp1', false),
-        { wrapper }
-      );
+      renderHook(() => useGetTimesheetData(start, end, 'emp1', false), {
+        wrapper
+      });
 
       expect(commonService().getTimesheetData).not.toHaveBeenCalled();
     });
@@ -148,10 +144,7 @@ describe('useCommonQueries', () => {
     it('does not fetch when the start date is missing', async () => {
       const { wrapper } = createWrapper();
 
-      const { result } = renderHook(
-        () => useGetTimesheetData(null, end, 'emp1'),
-        { wrapper }
-      );
+      renderHook(() => useGetTimesheetData(null, end, 'emp1'), { wrapper });
 
       expect(commonService().getTimesheetData).not.toHaveBeenCalled();
     });
@@ -159,10 +152,7 @@ describe('useCommonQueries', () => {
     it('does not fetch when the end date is missing', async () => {
       const { wrapper } = createWrapper();
 
-      const { result } = renderHook(
-        () => useGetTimesheetData(start, null, 'emp1'),
-        { wrapper }
-      );
+      renderHook(() => useGetTimesheetData(start, null, 'emp1'), { wrapper });
 
       expect(commonService().getTimesheetData).not.toHaveBeenCalled();
     });

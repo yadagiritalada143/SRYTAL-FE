@@ -1,6 +1,6 @@
 import {
   registerAdminBySuperAdminForm,
-  getAllEmployeesSearchForm,
+  getAllEmployeesSearchForm
 } from '../register-admin-superadmin';
 
 describe('registerAdminBySuperAdminForm', () => {
@@ -10,7 +10,7 @@ describe('registerAdminBySuperAdminForm', () => {
     email: 'john@example.com',
     mobileNumber: '1234567890',
     organizationId: 'org1',
-    userRole: 'admin' as const,
+    userRole: 'admin' as const
   };
 
   it('passes with valid data', () => {
@@ -19,7 +19,7 @@ describe('registerAdminBySuperAdminForm', () => {
   });
 
   it('passes when optional mobileNumber is omitted', () => {
-    const { mobileNumber, ...rest } = validData;
+    const rest = { ...validData, mobileNumber: undefined };
     const result = registerAdminBySuperAdminForm.safeParse(rest);
     expect(result.success).toBe(true);
   });
@@ -27,7 +27,7 @@ describe('registerAdminBySuperAdminForm', () => {
   it('passes when mobileNumber is empty string', () => {
     const result = registerAdminBySuperAdminForm.safeParse({
       ...validData,
-      mobileNumber: '',
+      mobileNumber: ''
     });
     expect(result.success).toBe(true);
   });
@@ -35,7 +35,7 @@ describe('registerAdminBySuperAdminForm', () => {
   it('fails when firstName is empty', () => {
     const result = registerAdminBySuperAdminForm.safeParse({
       ...validData,
-      firstName: '',
+      firstName: ''
     });
     expect(result.success).toBe(false);
   });
@@ -43,7 +43,7 @@ describe('registerAdminBySuperAdminForm', () => {
   it('fails when email is invalid', () => {
     const result = registerAdminBySuperAdminForm.safeParse({
       ...validData,
-      email: 'not-an-email',
+      email: 'not-an-email'
     });
     expect(result.success).toBe(false);
   });
@@ -51,7 +51,7 @@ describe('registerAdminBySuperAdminForm', () => {
   it('fails when mobileNumber has non-digit characters', () => {
     const result = registerAdminBySuperAdminForm.safeParse({
       ...validData,
-      mobileNumber: '12345abcde',
+      mobileNumber: '12345abcde'
     });
     expect(result.success).toBe(false);
   });
@@ -59,7 +59,7 @@ describe('registerAdminBySuperAdminForm', () => {
   it('fails when mobileNumber is not 10 digits', () => {
     const result = registerAdminBySuperAdminForm.safeParse({
       ...validData,
-      mobileNumber: '12345',
+      mobileNumber: '12345'
     });
     expect(result.success).toBe(false);
   });
@@ -67,7 +67,7 @@ describe('registerAdminBySuperAdminForm', () => {
   it('fails when userRole is not admin', () => {
     const result = registerAdminBySuperAdminForm.safeParse({
       ...validData,
-      userRole: 'employee',
+      userRole: 'employee'
     });
     expect(result.success).toBe(false);
   });
@@ -75,7 +75,9 @@ describe('registerAdminBySuperAdminForm', () => {
 
 describe('getAllEmployeesSearchForm', () => {
   it('passes with valid organizationId', () => {
-    const result = getAllEmployeesSearchForm.safeParse({ organizationId: 'org1' });
+    const result = getAllEmployeesSearchForm.safeParse({
+      organizationId: 'org1'
+    });
     expect(result.success).toBe(true);
   });
 

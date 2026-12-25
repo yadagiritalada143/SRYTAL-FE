@@ -70,7 +70,7 @@ const RegisterAdminBySuperAdmin = () => {
           </h2>
           <Button
             className='rounded-full'
-            onClick={() => navigate(`/superadmin/dashboard`)}
+            onClick={() => navigate('/superadmin/dashboard')}
           >
             <IconX />
           </Button>

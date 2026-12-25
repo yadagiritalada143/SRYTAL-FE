@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { MantineProvider } from '@mantine/core';
 import { BrowserRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -20,10 +20,10 @@ jest.mock('moment-timezone', () => {
 });
 
 const Dashboard = require('../dashboard').default;
-const mockUseGetEmployeeDashboard =
-  jest.requireMock('@hooks/queries/useUserQueries').useGetEmployeeDashboard;
-const mockUseAppTheme =
-  jest.requireMock('@hooks/use-app-theme').useAppTheme;
+const mockUseGetEmployeeDashboard = jest.requireMock(
+  '@hooks/queries/useUserQueries'
+).useGetEmployeeDashboard;
+const mockUseAppTheme = jest.requireMock('@hooks/use-app-theme').useAppTheme;
 
 const qc = new QueryClient({
   defaultOptions: { queries: { retry: false }, mutations: { retry: false } }
@@ -126,7 +126,9 @@ describe('Dashboard Component', () => {
       </Wrapper>
     );
 
-    expect(screen.getByText(/Good (Morning|Afternoon|Evening)/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Good (Morning|Afternoon|Evening)/)
+    ).toBeInTheDocument();
     expect(screen.getByText('John Doe')).toBeInTheDocument();
     expect(screen.getByText('Software Engineer')).toBeInTheDocument();
     expect(screen.getByText('ID: EMP-001')).toBeInTheDocument();

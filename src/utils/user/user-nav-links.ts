@@ -1,6 +1,5 @@
 import {
   IconBook,
-  IconBuildings,
   IconCalendarTime,
   // IconCheckbox,
   // IconCurrencyDollar,
@@ -9,7 +8,6 @@ import {
   // IconMessageCircle,
   // IconTool,
   IconUserEdit,
-  IconUsersGroup,
   IconNotebook,
   IconUserStar
 } from '@tabler/icons-react';
@@ -122,7 +120,7 @@ export const NavLinks = [
         url: 'employee/dashboard/reports/salary-slip'
       }
     ]
-  },
+  }
   // {
   //   role: 'Employee',
   //   url: 'employee/dashboard/announcements',

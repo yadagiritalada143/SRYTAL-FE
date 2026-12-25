@@ -40,14 +40,7 @@ jest.mock('@mantine/hooks', () => ({
 }));
 
 jest.mock('@mantine/dates', () => ({
-  DatePickerInput: ({
-    label,
-    value,
-    onChange,
-    disabled,
-    clearable,
-    required
-  }: any) => (
+  DatePickerInput: ({ label, value, onChange, disabled, clearable }: any) => (
     <div data-testid='date-picker-input'>
       <label>{label}</label>
       <input
@@ -78,7 +71,7 @@ jest.mock('@hooks/use-app-theme', () => ({
 }));
 
 jest.mock('@UI/Models/base-model', () => ({
-  StandardModal: ({ opened, onClose, title, children, ...rest }: any) =>
+  StandardModal: ({ opened, onClose, title, children }: any) =>
     opened ? (
       <div data-testid='standard-modal'>
         <div>{title}</div>
@@ -96,7 +89,6 @@ jest.mock('../../button/CommonButton', () => ({
     onClick,
     disabled,
     loading,
-    leftSection,
     variant,
     color
   }: any) => (

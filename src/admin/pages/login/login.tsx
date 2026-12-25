@@ -17,10 +17,15 @@ import { IconLockPassword, IconMail } from '@tabler/icons-react';
 import { ROLES } from '@constants';
 import { useAppTheme } from '@hooks/use-app-theme';
 import { CommonButton } from '@components/common/button/CommonButton';
+import { BrandLogo } from '@components/common/seasonal/BrandLogo';
 
 const AdminLogin = () => {
   const navigate = useNavigate();
-  const { themeConfig: currentThemeConfig, organizationConfig } = useAppTheme();
+  const {
+    themeConfig: currentThemeConfig,
+    isDarkTheme,
+    organizationConfig
+  } = useAppTheme();
   const { showErrorToast } = useCustomToast();
   const { organization = '' } = useParams<{ organization: string }>();
 
@@ -66,8 +71,9 @@ const AdminLogin = () => {
       <ThemeForm onSubmit={handleSubmit(handleLogin)}>
         <div className='flex flex-col items-center'>
           <div className='relative mb-6'>
-            <img
-              src={organizationConfig.organization_theme.logo}
+            <BrandLogo
+              fallbackSrc={organizationConfig.organization_theme.logo}
+              surface={isDarkTheme ? 'dark' : 'light'}
               className='max-h-32 rounded-3xl object-contain transition-transform duration-300 hover:scale-105'
               alt={organizationConfig.organization_name}
             />

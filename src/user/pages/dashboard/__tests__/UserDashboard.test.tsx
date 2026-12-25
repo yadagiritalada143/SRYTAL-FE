@@ -36,10 +36,8 @@ jest.mock('@components/UI/navbar/Sidebar', () => (props: any) => (
 ));
 
 jest.mock('@components/UI/Models/updatePassword', () => ({
-  ChangePasswordPopup: (props: any) => (
-    <div data-testid='change-password-popup'>
-      ChangePasswordPopup
-    </div>
+  ChangePasswordPopup: () => (
+    <div data-testid='change-password-popup'>ChangePasswordPopup</div>
   )
 }));
 

@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import Profile from '@common/profile/profile';
-import { Container, Card, Stack, Text, Center } from '@mantine/core';
+import { Container, Card, Stack, Text } from '@mantine/core';
 import PremiumLoader from '@components/common/loaders/PremiumLoader';
 import { useGetUserDetails } from '@hooks/queries/useUserQueries';
 import { useMediaQuery } from '@mantine/hooks';

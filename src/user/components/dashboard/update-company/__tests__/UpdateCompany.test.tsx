@@ -1,4 +1,4 @@
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { MantineProvider } from '@mantine/core';
 import { BrowserRouter } from 'react-router-dom';
@@ -83,7 +83,7 @@ jest.mock('@components/common/style-components/buttons', () => ({
 }));
 
 jest.mock('@components/common/button/CommonButton', () => ({
-  CommonButton: ({ children, onClick, type, ...props }: any) => (
+  CommonButton: ({ children, onClick, type }: any) => (
     <button
       type={type}
       onClick={onClick}
@@ -99,14 +99,12 @@ jest.mock('@components/common/loaders/PremiumLoader', () => () => (
 ));
 
 jest.mock('@components/UI/Models/base-model', () => ({
-  StandardModal: ({ children, opened, ...props }: any) =>
+  StandardModal: ({ children, opened }: any) =>
     opened ? <div data-testid='modal'>{children}</div> : null
 }));
 
 jest.mock('../add-comment', () => (props: any) => (
-  <div data-testid='add-comment-section'>
-    AddComment - {props.companyId}
-  </div>
+  <div data-testid='add-comment-section'>AddComment - {props.companyId}</div>
 ));
 
 jest.mock('../comments', () => (props: any) => (
@@ -145,9 +143,7 @@ describe('UpdateCompany', () => {
 
   it('renders page header while loading', () => {
     renderUpdateCompany();
-    expect(
-      screen.getByText('Update Company Details')
-    ).toBeInTheDocument();
+    expect(screen.getByText('Update Company Details')).toBeInTheDocument();
   });
 
   it('renders data view wrapper', () => {
@@ -167,7 +163,11 @@ describe('UpdateCompany', () => {
       _id: 'comp123',
       companyName: 'Acme Corp',
       status: 'Created',
-      primaryContact: { name: 'John', email: 'john@acme.com', phone: '1234567890' },
+      primaryContact: {
+        name: 'John',
+        email: 'john@acme.com',
+        phone: '1234567890'
+      },
       secondaryContact_1: {},
       secondaryContact_2: {},
       comments: []
@@ -191,7 +191,9 @@ describe('UpdateCompany', () => {
     };
     mockIsLoading = false;
     renderUpdateCompany();
-    expect(screen.getByTestId('comments-table')).toHaveTextContent('Comments: 1');
+    expect(screen.getByTestId('comments-table')).toHaveTextContent(
+      'Comments: 1'
+    );
   });
 
   it('renders empty comments table when no comments', () => {
@@ -206,6 +208,8 @@ describe('UpdateCompany', () => {
     };
     mockIsLoading = false;
     renderUpdateCompany();
-    expect(screen.getByTestId('comments-table')).toHaveTextContent('Comments: 0');
+    expect(screen.getByTestId('comments-table')).toHaveTextContent(
+      'Comments: 0'
+    );
   });
 });

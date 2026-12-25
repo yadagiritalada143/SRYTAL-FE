@@ -5,8 +5,17 @@ import { DateValue } from '@mantine/dates';
 
 import moment from 'moment';
 import { UserDetails } from '@interfaces/user';
+import {
+  DEFAULT_SEASONAL_THEME,
+  SeasonalThemeConfig
+} from '@interfaces/seasonal-theme';
 export { logoutUser } from '@utils/api-client';
 import { apiClient, apiClientComm } from '@utils/api-client';
+
+export const getSeasonalTheme = async (): Promise<SeasonalThemeConfig> => {
+  const response = await apiClientComm.get('/getSeasonalTheme');
+  return response.data?.seasonalTheme ?? DEFAULT_SEASONAL_THEME;
+};
 
 export const getMyNavMenu = async () => {
   const response = await apiClient.get('/getMyNavMenu');

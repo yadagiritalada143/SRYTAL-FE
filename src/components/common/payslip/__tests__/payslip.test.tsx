@@ -34,10 +34,10 @@ jest.mock('react-toastify', () => ({
 }));
 
 const PayslipList = require('../payslip').default;
-const mockGetUserDetails =
-  jest.requireMock('@services/user-services').getUserDetails;
-const mockUseAppTheme =
-  jest.requireMock('@hooks/use-app-theme').useAppTheme;
+const mockGetUserDetails = jest.requireMock(
+  '@services/user-services'
+).getUserDetails;
+const mockUseAppTheme = jest.requireMock('@hooks/use-app-theme').useAppTheme;
 
 const qc = new QueryClient({
   defaultOptions: { queries: { retry: false }, mutations: { retry: false } }
@@ -97,7 +97,9 @@ describe('PayslipList Component', () => {
       </Wrapper>
     );
 
-    expect(screen.getByPlaceholderText('Search by name...')).toBeInTheDocument();
+    expect(
+      screen.getByPlaceholderText('Search by name...')
+    ).toBeInTheDocument();
   });
 
   it('renders date navigation buttons', async () => {
@@ -148,7 +150,7 @@ describe('PayslipList Component', () => {
       </Wrapper>
     );
 
-await waitFor(() => {
+    await waitFor(() => {
       expect(screen.getAllByText('John Doe').length).toBeGreaterThanOrEqual(1);
     });
 
@@ -205,16 +207,14 @@ await waitFor(() => {
       </Wrapper>
     );
 
-await waitFor(() => {
+    await waitFor(() => {
       expect(screen.getAllByText('John Doe').length).toBeGreaterThanOrEqual(1);
     });
 
     const searchInput = screen.getByPlaceholderText('Search by name...');
     fireEvent.change(searchInput, { target: { value: 'John' } });
 
-    expect(
-      screen.getAllByText('John Doe').length
-    ).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('John Doe').length).toBeGreaterThanOrEqual(1);
   });
 
   it('handles error from getUserDetails', async () => {
@@ -244,7 +244,7 @@ await waitFor(() => {
       </Wrapper>
     );
 
-await waitFor(() => {
+    await waitFor(() => {
       expect(screen.getAllByText('John Doe').length).toBeGreaterThanOrEqual(1);
     });
 
@@ -260,4 +260,3 @@ await waitFor(() => {
     }
   });
 });
-

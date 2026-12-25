@@ -9,7 +9,7 @@ describe('generateSalarySlipSchema', () => {
     basicSalary: 50000,
     hraPercentage: 40,
     payDate: '2026-01-31',
-    transactionId: 'HDFC123456',
+    transactionId: 'HDFC123456'
   };
 
   it('passes with valid data', () => {
@@ -24,7 +24,7 @@ describe('generateSalarySlipSchema', () => {
       daysInMonth: 31,
       basicSalary: 50000,
       payDate: '2026-01-31',
-      transactionId: 'HDFC123456',
+      transactionId: 'HDFC123456'
     };
     const result = generateSalarySlipSchema.safeParse(minimal);
     expect(result.success).toBe(true);
@@ -33,13 +33,13 @@ describe('generateSalarySlipSchema', () => {
   it('fails when employeeId is empty', () => {
     const result = generateSalarySlipSchema.safeParse({
       ...validData,
-      employeeId: '',
+      employeeId: ''
     });
     expect(result.success).toBe(false);
   });
 
   it('fails when employeeId is missing', () => {
-    const { employeeId, ...rest } = validData;
+    const rest = { ...validData, employeeId: undefined };
     const result = generateSalarySlipSchema.safeParse(rest);
     expect(result.success).toBe(false);
   });
@@ -47,7 +47,7 @@ describe('generateSalarySlipSchema', () => {
   it('fails when basicSalary is negative', () => {
     const result = generateSalarySlipSchema.safeParse({
       ...validData,
-      basicSalary: -1,
+      basicSalary: -1
     });
     expect(result.success).toBe(false);
   });
@@ -55,7 +55,7 @@ describe('generateSalarySlipSchema', () => {
   it('fails when transactionId has invalid format', () => {
     const result = generateSalarySlipSchema.safeParse({
       ...validData,
-      transactionId: 'invalid',
+      transactionId: 'invalid'
     });
     expect(result.success).toBe(false);
   });
@@ -63,7 +63,7 @@ describe('generateSalarySlipSchema', () => {
   it('fails when transactionId has lowercase letters', () => {
     const result = generateSalarySlipSchema.safeParse({
       ...validData,
-      transactionId: 'hdfc123456',
+      transactionId: 'hdfc123456'
     });
     expect(result.success).toBe(false);
   });
@@ -71,7 +71,7 @@ describe('generateSalarySlipSchema', () => {
   it('fails when lopDays exceeds 31', () => {
     const result = generateSalarySlipSchema.safeParse({
       ...validData,
-      lopDays: 32,
+      lopDays: 32
     });
     expect(result.success).toBe(false);
   });
@@ -79,7 +79,7 @@ describe('generateSalarySlipSchema', () => {
   it('fails when lopDays is negative', () => {
     const result = generateSalarySlipSchema.safeParse({
       ...validData,
-      lopDays: -1,
+      lopDays: -1
     });
     expect(result.success).toBe(false);
   });
@@ -87,7 +87,7 @@ describe('generateSalarySlipSchema', () => {
   it('fails when payDate format is wrong', () => {
     const result = generateSalarySlipSchema.safeParse({
       ...validData,
-      payDate: '31-01-2026',
+      payDate: '31-01-2026'
     });
     expect(result.success).toBe(false);
   });
@@ -95,7 +95,7 @@ describe('generateSalarySlipSchema', () => {
   it('fails when daysInMonth is less than 1', () => {
     const result = generateSalarySlipSchema.safeParse({
       ...validData,
-      daysInMonth: 0,
+      daysInMonth: 0
     });
     expect(result.success).toBe(false);
   });
@@ -103,7 +103,7 @@ describe('generateSalarySlipSchema', () => {
   it('transforms selectedMonth string to Date', () => {
     const result = generateSalarySlipSchema.safeParse({
       ...validData,
-      selectedMonth: '2026-06-01',
+      selectedMonth: '2026-06-01'
     });
     expect(result.success).toBe(true);
     if (result.success) {
@@ -112,7 +112,7 @@ describe('generateSalarySlipSchema', () => {
   });
 
   it('defaults lopDays to 0 when omitted', () => {
-    const { lopDays, ...rest } = validData;
+    const rest = { ...validData, lopDays: undefined };
     const result = generateSalarySlipSchema.safeParse(rest);
     expect(result.success).toBe(true);
     if (result.success) {

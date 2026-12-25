@@ -44,6 +44,9 @@ const AdminDashboardOverview = lazy(
 const NavAccess = lazy(
   () => import('@admin/components/dashboard/settings/NavAccess')
 );
+const SeasonalThemeSettings = lazy(
+  () => import('@admin/components/dashboard/settings/SeasonalThemeSettings')
+);
 const BloodGroupTable = lazy(
   () => import('@admin/components/dashboard/blood-group/BloodGroup')
 );
@@ -643,6 +646,10 @@ const AdminRoutes = () => {
                 />
                 <Route path='feedback' element={<FeedbackTable />} />
                 <Route path='menu-access' element={<NavAccess />} />
+                <Route
+                  path='seasonal-effects'
+                  element={<SeasonalThemeSettings />}
+                />
               </Route>
             </Route>
           </Route>

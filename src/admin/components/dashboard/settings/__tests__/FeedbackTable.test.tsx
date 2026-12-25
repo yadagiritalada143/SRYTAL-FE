@@ -97,7 +97,7 @@ jest.mock('@mantine/core', () => {
   const actual = jest.requireActual('@mantine/core');
   return {
     ...actual,
-    Modal: ({ opened, children, title, onClose, ...rest }: any) =>
+    Modal: ({ opened, children, title }: any) =>
       opened ? (
         <div data-testid='modal'>
           <div>{title}</div>
@@ -156,7 +156,9 @@ describe('FeedbackTable', () => {
     mockFeedbacks = mockFeedbackData;
     renderFeedbackTable();
     expect(screen.getByText('S.No')).toBeInTheDocument();
-    expect(screen.getAllByText('Feedback Attributes').length).toBeGreaterThanOrEqual(1);
+    expect(
+      screen.getAllByText('Feedback Attributes').length
+    ).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('Actions')).toBeInTheDocument();
   });
 
@@ -246,9 +248,7 @@ describe('FeedbackTable', () => {
     fireEvent.click(screen.getAllByRole('button', { name: '' })[0]);
     fireEvent.click(screen.getByText('Delete'));
 
-    expect(
-      screen.getByText('Delete Feedback Attribute')
-    ).toBeInTheDocument();
+    expect(screen.getByText('Delete Feedback Attribute')).toBeInTheDocument();
 
     await act(async () => {
       fireEvent.click(screen.getAllByText('Delete')[1]);

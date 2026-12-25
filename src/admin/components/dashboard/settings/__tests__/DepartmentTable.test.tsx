@@ -99,7 +99,7 @@ jest.mock('@mantine/core', () => {
   const actual = jest.requireActual('@mantine/core');
   return {
     ...actual,
-    Modal: ({ opened, children, title, onClose, ...rest }: any) =>
+    Modal: ({ opened, children, title }: any) =>
       opened ? (
         <div data-testid='modal'>
           <div>{title}</div>
