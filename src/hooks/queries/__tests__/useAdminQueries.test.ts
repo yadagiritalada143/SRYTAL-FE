@@ -165,10 +165,9 @@ describe('useAdminQueries', () => {
     it('does not fetch when enabled is false', async () => {
       const { wrapper } = createWrapper();
 
-      const { result } = renderHook(
-        () => useGetEmployeeDetailsByAdmin('emp1', false),
-        { wrapper }
-      );
+      renderHook(() => useGetEmployeeDetailsByAdmin('emp1', false), {
+        wrapper
+      });
 
       expect(adminService().getEmployeeDetailsByAdmin).not.toHaveBeenCalled();
     });
@@ -176,7 +175,7 @@ describe('useAdminQueries', () => {
     it('does not fetch when the id is an empty string', async () => {
       const { wrapper } = createWrapper();
 
-      const { result } = renderHook(() => useGetEmployeeDetailsByAdmin(''), {
+      renderHook(() => useGetEmployeeDetailsByAdmin(''), {
         wrapper
       });
 
@@ -220,10 +219,7 @@ describe('useAdminQueries', () => {
     it('does not fetch when enabled is false', async () => {
       const { wrapper } = createWrapper();
 
-      const { result } = renderHook(
-        () => useGetPackageDetailsByAdmin('pkg1', false),
-        { wrapper }
-      );
+      renderHook(() => useGetPackageDetailsByAdmin('pkg1', false), { wrapper });
 
       expect(adminService().getPackageDetailsByAdmin).not.toHaveBeenCalled();
     });
@@ -231,7 +227,7 @@ describe('useAdminQueries', () => {
     it('does not fetch when the id is an empty string', async () => {
       const { wrapper } = createWrapper();
 
-      const { result } = renderHook(() => useGetPackageDetailsByAdmin(''), {
+      renderHook(() => useGetPackageDetailsByAdmin(''), {
         wrapper
       });
 
@@ -260,10 +256,9 @@ describe('useAdminQueries', () => {
     it('does not fetch when enabled is false', async () => {
       const { wrapper } = createWrapper();
 
-      const { result } = renderHook(
-        () => useGetEmployeePackagesByAdmin('emp1', false),
-        { wrapper }
-      );
+      renderHook(() => useGetEmployeePackagesByAdmin('emp1', false), {
+        wrapper
+      });
 
       expect(adminService().getEmployeePackagesByAdmin).not.toHaveBeenCalled();
     });
@@ -271,7 +266,7 @@ describe('useAdminQueries', () => {
     it('does not fetch when the id is an empty string', async () => {
       const { wrapper } = createWrapper();
 
-      const { result } = renderHook(() => useGetEmployeePackagesByAdmin(''), {
+      renderHook(() => useGetEmployeePackagesByAdmin(''), {
         wrapper
       });
 
@@ -438,10 +433,7 @@ describe('useAdminQueries', () => {
     it('does not fetch when enabled is false', async () => {
       const { wrapper } = createWrapper();
 
-      const { result } = renderHook(
-        () => useGetCourseByIdAdmin('crs1', false),
-        { wrapper }
-      );
+      renderHook(() => useGetCourseByIdAdmin('crs1', false), { wrapper });
 
       expect(adminService().getCourseByIdAdmin).not.toHaveBeenCalled();
     });
@@ -449,7 +441,7 @@ describe('useAdminQueries', () => {
     it('does not fetch when the id is an empty string', async () => {
       const { wrapper } = createWrapper();
 
-      const { result } = renderHook(() => useGetCourseByIdAdmin(''), {
+      renderHook(() => useGetCourseByIdAdmin(''), {
         wrapper
       });
 
@@ -494,10 +486,9 @@ describe('useAdminQueries', () => {
     it('does not fetch when enabled is false', async () => {
       const { wrapper } = createWrapper();
 
-      const { result } = renderHook(
-        () => useFetchAssignedCoursesForEmployee('emp1', false),
-        { wrapper }
-      );
+      renderHook(() => useFetchAssignedCoursesForEmployee('emp1', false), {
+        wrapper
+      });
 
       expect(
         adminService().fetchAssignedCoursesForEmployee
@@ -507,10 +498,7 @@ describe('useAdminQueries', () => {
     it('does not fetch when the id is an empty string', async () => {
       const { wrapper } = createWrapper();
 
-      const { result } = renderHook(
-        () => useFetchAssignedCoursesForEmployee(''),
-        { wrapper }
-      );
+      renderHook(() => useFetchAssignedCoursesForEmployee(''), { wrapper });
 
       expect(
         adminService().fetchAssignedCoursesForEmployee
@@ -539,10 +527,9 @@ describe('useAdminQueries', () => {
     it('does not fetch when enabled is false', async () => {
       const { wrapper } = createWrapper();
 
-      const { result } = renderHook(
-        () => useGetCourseAssignmentDetails('ca1', false),
-        { wrapper }
-      );
+      renderHook(() => useGetCourseAssignmentDetails('ca1', false), {
+        wrapper
+      });
 
       expect(adminService().getCourseAssignmentDetails).not.toHaveBeenCalled();
     });
@@ -550,7 +537,7 @@ describe('useAdminQueries', () => {
     it('does not fetch when the id is an empty string', async () => {
       const { wrapper } = createWrapper();
 
-      const { result } = renderHook(() => useGetCourseAssignmentDetails(''), {
+      renderHook(() => useGetCourseAssignmentDetails(''), {
         wrapper
       });
 

@@ -9,7 +9,7 @@ import {
   Center,
   Group
 } from '@mantine/core';
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useRecoilState } from 'recoil';
 import ProgressBar from '@UI/Buttonsanimate/ProgressBar';
@@ -89,11 +89,7 @@ const fakeTask: Task = {
 
 const TaskDetail = () => {
   const { taskId } = useParams();
-  const {
-    themeConfig: currentThemeConfig,
-    organizationConfig,
-    isDarkTheme
-  } = useAppTheme();
+  const { themeConfig: currentThemeConfig, organizationConfig } = useAppTheme();
   const [task, setTask] = useRecoilState<Task | null>(taskAtom);
   const [openSection, setOpenSection] = useState<string | null>(null);
   const [completedLessons, setCompletedLessons] = useState<string[]>([]);

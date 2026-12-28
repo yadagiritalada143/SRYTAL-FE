@@ -15,10 +15,10 @@
 .header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 16px 16px 14px;
+  justify-content: flex-start;
+  padding: 12px 44px 12px 12px;
   border-bottom: 1px solid var(--sidebar-border);
-  min-height: 68px;
+  min-height: 82px;
 }
 
 .nav {
@@ -74,8 +74,8 @@
 /* Desktop collapse button (top-right inside the rail header) */
 .collapseBtn {
   position: absolute;
-  top: 18px;
-  right: 12px;
+  top: 28px;
+  right: 8px;
   z-index: 1;
   width: 30px;
   height: 30px;

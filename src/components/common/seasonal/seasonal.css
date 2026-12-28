@@ -1,0 +1,339 @@
+/* SRYTAL Seasonal Winter & Snow Theme — High-Craft GPU-Composited Animations */
+
+@keyframes seasonal-twinkle-a {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.36;
+    transform: scale(0.84);
+  }
+}
+
+@keyframes seasonal-twinkle-b {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(0.88);
+  }
+  42% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes seasonal-wave-arm {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-18deg);
+  }
+  42% {
+    transform: rotate(5deg);
+  }
+  65% {
+    transform: rotate(-14deg);
+  }
+  84% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes seasonal-scarf-flutter {
+  0%,
+  100% {
+    transform: rotate(0deg) skewX(0deg);
+  }
+  35% {
+    transform: rotate(8deg) skewX(-6deg);
+  }
+  70% {
+    transform: rotate(-3deg) skewX(2deg);
+  }
+}
+
+@keyframes seasonal-snowman-bob {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3.5px);
+  }
+}
+
+@keyframes seasonal-eye-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes seasonal-shimmer-sweep {
+  0% {
+    transform: translateX(-140%);
+  }
+  55%,
+  100% {
+    transform: translateX(240%);
+  }
+}
+
+@keyframes seasonal-sparkle-pop {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: scale(0.65) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18) rotate(32deg);
+  }
+}
+
+@keyframes seasonal-aurora-drift {
+  0% {
+    transform: translate3d(-4%, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(4%, 2.5%, 0) scale(1.06);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(-4%, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+}
+
+@keyframes seasonal-mist-drift {
+  0% {
+    transform: translateX(-6%);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateX(6%);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateX(-6%);
+    opacity: 0.35;
+  }
+}
+
+@keyframes seasonal-logo-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 12px rgba(168, 85, 247, 0.35),
+      0 0 26px rgba(125, 211, 252, 0.16);
+  }
+  50% {
+    box-shadow:
+      0 0 20px rgba(192, 132, 252, 0.55),
+      0 0 34px rgba(186, 230, 253, 0.32);
+  }
+}
+
+@keyframes seasonal-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes seasonal-float-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes seasonal-banner-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 10px 32px -10px rgba(56, 189, 248, 0.42),
+      0 0 0 1px rgba(186, 230, 253, 0.24) inset;
+  }
+  50% {
+    box-shadow:
+      0 12px 38px -8px rgba(167, 139, 250, 0.5),
+      0 0 0 1px rgba(224, 242, 254, 0.42) inset;
+  }
+}
+
+.seasonal-canvas-enter {
+  animation: seasonal-fade-in 1.1s ease-out both;
+}
+
+.seasonal-enter-up {
+  animation: seasonal-float-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.seasonal-light-a {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: seasonal-twinkle-a 2.9s ease-in-out infinite;
+}
+
+.seasonal-light-b {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: seasonal-twinkle-b 3.4s ease-in-out infinite;
+}
+
+.seasonal-snowman-arm {
+  transform-box: fill-box;
+  transform-origin: 12% 85%;
+  animation: seasonal-wave-arm 3.1s ease-in-out infinite;
+}
+
+.seasonal-scarf-tail {
+  transform-box: fill-box;
+  transform-origin: top left;
+  animation: seasonal-scarf-flutter 3.6s ease-in-out infinite;
+}
+
+.seasonal-snowman-bob {
+  animation: seasonal-snowman-bob 4.4s ease-in-out infinite;
+}
+
+.seasonal-eye-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: seasonal-eye-blink 5.5s ease-in-out infinite;
+}
+
+.seasonal-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: seasonal-sparkle-pop 3s ease-in-out infinite;
+}
+
+.seasonal-mist {
+  animation: seasonal-mist-drift 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.seasonal-shimmer {
+  position: relative;
+  overflow: hidden;
+  animation: seasonal-banner-glow 4.8s ease-in-out infinite;
+}
+
+.seasonal-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 48%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 100%
+  );
+  animation: seasonal-shimmer-sweep 5.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.seasonal-logo-glow {
+  animation: seasonal-logo-glow 4s ease-in-out infinite;
+}
+
+/* Soft animated aurora borealis ribbons behind the moonlit hero */
+.seasonal-aurora-overlay {
+  background:
+    radial-gradient(
+      ellipse 68% 44% at 18% 8%,
+      rgba(99, 102, 241, 0.22),
+      transparent 64%
+    ),
+    radial-gradient(
+      ellipse 56% 36% at 82% 14%,
+      rgba(56, 189, 248, 0.2),
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 52% 28% at 50% 2%,
+      rgba(196, 181, 253, 0.16),
+      transparent 60%
+    );
+  animation: seasonal-aurora-drift 16s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.seasonal-winter-active #about .rounded-3xl,
+.seasonal-winter-active #services .rounded-3xl,
+.seasonal-winter-active #technologies .rounded-3xl,
+.seasonal-winter-active #contact .rounded-3xl,
+.seasonal-winter-active #main-hero .rounded-2xl {
+  box-shadow:
+    inset 0 1px 0 rgba(224, 242, 254, 0.28),
+    0 18px 42px -18px rgba(56, 189, 248, 0.22);
+  border-top-color: rgba(186, 230, 253, 0.34);
+  transition:
+    box-shadow 0.35s ease,
+    border-color 0.35s ease,
+    transform 0.3s ease;
+}
+
+.seasonal-winter-active #services .rounded-3xl:hover,
+.seasonal-winter-active #main-hero .rounded-2xl:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(224, 242, 254, 0.48),
+    0 22px 48px -14px rgba(125, 211, 252, 0.32),
+    0 0 22px -6px rgba(167, 139, 250, 0.25);
+  border-top-color: rgba(224, 242, 254, 0.55);
+}
+
+.seasonal-winter-active #main-hero h1 {
+  text-shadow: 0 0 36px rgba(186, 230, 253, 0.22);
+}
+
+.seasonal-hero-mist {
+  background: linear-gradient(
+    to top,
+    rgba(17, 24, 39, 0.96) 0%,
+    rgba(15, 23, 42, 0.45) 45%,
+    transparent 100%
+  );
+}
+
+.seasonal-winter-active #header {
+  border-bottom-color: rgba(186, 230, 253, 0.22);
+  box-shadow: 0 8px 32px -14px rgba(56, 189, 248, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-canvas-enter,
+  .seasonal-enter-up,
+  .seasonal-light-a,
+  .seasonal-light-b,
+  .seasonal-snowman-arm,
+  .seasonal-scarf-tail,
+  .seasonal-snowman-bob,
+  .seasonal-eye-blink,
+  .seasonal-sparkle,
+  .seasonal-mist,
+  .seasonal-shimmer,
+  .seasonal-shimmer::after,
+  .seasonal-logo-glow,
+  .seasonal-aurora-overlay {
+    animation: none !important;
+  }
+}

@@ -34,10 +34,7 @@ describe('CommonDatePickerInput Component', () => {
     render(
       <RecoilRoot>
         <MantineProvider>
-          <CommonDatePickerInput
-            placeholder='Pick a date'
-            value={null}
-          />
+          <CommonDatePickerInput placeholder='Pick a date' value={null} />
         </MantineProvider>
       </RecoilRoot>
     );
@@ -61,7 +58,6 @@ describe('CommonDatePickerInput Component', () => {
   });
 
   it('applies custom day styles for active, original, and today dates', () => {
-    let capturedGetDayProps: any;
     const TestComponent = () => {
       return (
         <RecoilRoot>
@@ -70,10 +66,7 @@ describe('CommonDatePickerInput Component', () => {
               placeholder='Pick a date'
               value={new Date('2026-10-25')}
               originalDate={new Date('2026-10-20')}
-              getDayProps={(date: any) => {
-                capturedGetDayProps = date;
-                return {};
-              }}
+              getDayProps={() => ({})}
             />
           </MantineProvider>
         </RecoilRoot>

@@ -1,5 +1,6 @@
 import { CSSProperties, useEffect, useState } from 'react';
 import { useAppTheme } from '@hooks/use-app-theme';
+import { useSeasonalTheme } from '@components/common/seasonal/SeasonalThemeCore';
 
 interface OrgLogoProps {
   logo?: string;
@@ -18,12 +19,15 @@ const OrgLogo = ({
   className,
   style
 }: OrgLogoProps) => {
-  const { themeConfig } = useAppTheme();
+  const { themeConfig, isDarkTheme } = useAppTheme();
+  const { isSnowActive, resolveLogo } = useSeasonalTheme();
   const [errored, setErrored] = useState(false);
 
-  useEffect(() => setErrored(false), [logo]);
+  const effectiveLogo = resolveLogo(logo || '');
 
-  const showFallback = !logo || errored;
+  useEffect(() => setErrored(false), [effectiveLogo]);
+
+  const showFallback = !effectiveLogo || errored;
   const displayName = (name || 'Organization').trim();
 
   const words = displayName.split(/\s+/).filter(Boolean);
@@ -135,15 +139,25 @@ const OrgLogo = ({
 
   return (
     <img
-      src={logo}
+      src={effectiveLogo}
       alt={`${displayName} logo`}
-      className={className}
+      className={`${className || ''} ${isSnowActive ? 'seasonal-logo-glow' : ''}`.trim()}
       onError={() => setErrored(true)}
       style={{
         width,
         height,
         objectFit: 'contain',
         display: 'block',
+        ...(isSnowActive
+          ? {
+              backgroundColor: '#000000',
+              border: isDarkTheme
+                ? '1px solid rgba(196, 181, 253, 0.28)'
+                : '1px solid rgba(139, 92, 246, 0.35)',
+              padding: 0,
+              overflow: 'hidden'
+            }
+          : {}),
         ...style
       }}
     />

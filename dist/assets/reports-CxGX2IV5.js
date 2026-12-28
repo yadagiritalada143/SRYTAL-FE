@@ -1,0 +1,1 @@
+import{ai as o,w as a,j as t,P as n}from"./index-3OcsY-hI.js";const r=()=>{const e=o(),{themeConfig:s}=a();return t.jsx("div",{style:{color:s.button.textColor,fontFamily:e.fontFamily},className:"h-auto",children:t.jsx(n,{})})};export{r as default};

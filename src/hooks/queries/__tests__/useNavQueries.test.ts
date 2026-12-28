@@ -22,8 +22,7 @@ jest.mock('@services/admin-services', () => ({
 const commonService = () =>
   jest.requireMock('@services/common-services') as any;
 
-const adminService = () =>
-  jest.requireMock('@services/admin-services') as any;
+const adminService = () => jest.requireMock('@services/admin-services') as any;
 
 const createWrapper = () => {
   const queryClient = new QueryClient({
@@ -103,9 +102,7 @@ describe('useNavQueries', () => {
         wrapper
       });
 
-      expect(adminService().getNavCatalogByAdmin).toHaveBeenCalledWith(
-        'admin'
-      );
+      expect(adminService().getNavCatalogByAdmin).toHaveBeenCalledWith('admin');
       await waitFor(() =>
         expect(result.current.data).toEqual([{ name: 'settings' }])
       );
@@ -136,10 +133,7 @@ describe('useNavQueries', () => {
     it('does not fetch when enabled is false', async () => {
       const { wrapper } = createWrapper();
 
-      const { result } = renderHook(
-        () => useGetNavRoleAccess('Admin', false),
-        { wrapper }
-      );
+      renderHook(() => useGetNavRoleAccess('Admin', false), { wrapper });
 
       expect(adminService().getNavRoleAccessByAdmin).not.toHaveBeenCalled();
     });
@@ -147,7 +141,7 @@ describe('useNavQueries', () => {
     it('does not fetch when the role is an empty string', async () => {
       const { wrapper } = createWrapper();
 
-      const { result } = renderHook(() => useGetNavRoleAccess(''), { wrapper });
+      renderHook(() => useGetNavRoleAccess(''), { wrapper });
 
       expect(adminService().getNavRoleAccessByAdmin).not.toHaveBeenCalled();
     });
@@ -164,23 +158,16 @@ describe('useNavQueries', () => {
         wrapper
       });
 
-      expect(adminService().getNavUserAccessByAdmin).toHaveBeenCalledWith(
-        'u1'
-      );
+      expect(adminService().getNavUserAccessByAdmin).toHaveBeenCalledWith('u1');
       await waitFor(() =>
-        expect(result.current.data).toEqual([
-          { userId: 'u1', navItemId: 'n1' }
-        ])
+        expect(result.current.data).toEqual([{ userId: 'u1', navItemId: 'n1' }])
       );
     });
 
     it('does not fetch when enabled is false', async () => {
       const { wrapper } = createWrapper();
 
-      const { result } = renderHook(
-        () => useGetNavUserAccess('u1', false),
-        { wrapper }
-      );
+      renderHook(() => useGetNavUserAccess('u1', false), { wrapper });
 
       expect(adminService().getNavUserAccessByAdmin).not.toHaveBeenCalled();
     });
@@ -188,7 +175,7 @@ describe('useNavQueries', () => {
     it('does not fetch when the user id is an empty string', async () => {
       const { wrapper } = createWrapper();
 
-      const { result } = renderHook(() => useGetNavUserAccess(''), { wrapper });
+      renderHook(() => useGetNavUserAccess(''), { wrapper });
 
       expect(adminService().getNavUserAccessByAdmin).not.toHaveBeenCalled();
     });

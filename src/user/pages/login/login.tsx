@@ -22,10 +22,15 @@ import { ThemeForm } from '@components/UI/Form/form';
 import { ROLES } from '@constants';
 import { useAppTheme } from '@hooks/use-app-theme';
 import { CommonButton } from '@components/common/button/CommonButton';
+import { BrandLogo } from '@components/common/seasonal/BrandLogo';
 
 const EmployeeLogin = () => {
   const { showSuccessToast, showErrorToast } = useCustomToast();
-  const { themeConfig: currentThemeConfig, organizationConfig } = useAppTheme();
+  const {
+    themeConfig: currentThemeConfig,
+    isDarkTheme,
+    organizationConfig
+  } = useAppTheme();
   const { organization } = useParams<{ organization: string }>();
 
   const setUser = useSetRecoilState(userDetailsAtom);
@@ -110,8 +115,9 @@ const EmployeeLogin = () => {
         }}
       >
         {/* Logo at center */}
-        <img
-          src={organizationConfig.organization_theme.logo}
+        <BrandLogo
+          fallbackSrc={organizationConfig.organization_theme.logo}
+          surface={isDarkTheme ? 'dark' : 'light'}
           alt={organizationConfig.organization_name}
           className='max-h-28 rounded-3xl object-contain transition-transform duration-300 ease-out hover:scale-105 mb-6'
         />

@@ -27,8 +27,13 @@ jest.mock('@mantine/hooks', () => ({
 }));
 
 jest.mock('@components/common/button/CommonButton', () => ({
-  CommonButton: ({ children, onClick, disabled, fullWidth, style }: any) => (
-    <button onClick={onClick} disabled={disabled} data-testid='common-button' style={style}>
+  CommonButton: ({ children, onClick, disabled, style }: any) => (
+    <button
+      onClick={onClick}
+      disabled={disabled}
+      data-testid='common-button'
+      style={style}
+    >
       {children}
     </button>
   )
@@ -84,17 +89,23 @@ describe('AddCommentPoolCompany', () => {
 
   it('enables submit when comment is entered', () => {
     renderAddComment();
-    fireEvent.change(screen.getByPlaceholderText('Enter your comment here...'), {
-      target: { value: 'Nice company' }
-    });
+    fireEvent.change(
+      screen.getByPlaceholderText('Enter your comment here...'),
+      {
+        target: { value: 'Nice company' }
+      }
+    );
     expect(screen.getByTestId('common-button')).not.toBeDisabled();
   });
 
   it('calls addComment mutation on submit', async () => {
     renderAddComment();
-    fireEvent.change(screen.getByPlaceholderText('Enter your comment here...'), {
-      target: { value: 'Good company' }
-    });
+    fireEvent.change(
+      screen.getByPlaceholderText('Enter your comment here...'),
+      {
+        target: { value: 'Good company' }
+      }
+    );
     fireEvent.click(screen.getByTestId('common-button'));
     await waitFor(() => {
       expect(mockMutateAsync).toHaveBeenCalledWith({
@@ -106,12 +117,17 @@ describe('AddCommentPoolCompany', () => {
 
   it('shows success toast and clears input after successful submission', async () => {
     renderAddComment();
-    fireEvent.change(screen.getByPlaceholderText('Enter your comment here...'), {
-      target: { value: 'Test comment' }
-    });
+    fireEvent.change(
+      screen.getByPlaceholderText('Enter your comment here...'),
+      {
+        target: { value: 'Test comment' }
+      }
+    );
     fireEvent.click(screen.getByTestId('common-button'));
     await waitFor(() => {
-      expect(mockShowSuccessToast).toHaveBeenCalledWith('Your comment has been added!');
+      expect(mockShowSuccessToast).toHaveBeenCalledWith(
+        'Your comment has been added!'
+      );
     });
   });
 
@@ -120,9 +136,12 @@ describe('AddCommentPoolCompany', () => {
       response: { data: { message: 'Server error' } }
     });
     renderAddComment();
-    fireEvent.change(screen.getByPlaceholderText('Enter your comment here...'), {
-      target: { value: 'Test' }
-    });
+    fireEvent.change(
+      screen.getByPlaceholderText('Enter your comment here...'),
+      {
+        target: { value: 'Test' }
+      }
+    );
     fireEvent.click(screen.getByTestId('common-button'));
     await waitFor(() => {
       expect(mockShowErrorToast).toHaveBeenCalledWith('Server error');
@@ -132,9 +151,12 @@ describe('AddCommentPoolCompany', () => {
   it('shows fallback error toast when error has no message', async () => {
     mockMutateAsync.mockRejectedValueOnce({});
     renderAddComment();
-    fireEvent.change(screen.getByPlaceholderText('Enter your comment here...'), {
-      target: { value: 'Test' }
-    });
+    fireEvent.change(
+      screen.getByPlaceholderText('Enter your comment here...'),
+      {
+        target: { value: 'Test' }
+      }
+    );
     fireEvent.click(screen.getByTestId('common-button'));
     await waitFor(() => {
       expect(mockShowErrorToast).toHaveBeenCalledWith('Something went wrong');
@@ -148,9 +170,12 @@ describe('AddCommentPoolCompany', () => {
 
   it('disables submit when only whitespace is entered', () => {
     renderAddComment();
-    fireEvent.change(screen.getByPlaceholderText('Enter your comment here...'), {
-      target: { value: '   ' }
-    });
+    fireEvent.change(
+      screen.getByPlaceholderText('Enter your comment here...'),
+      {
+        target: { value: '   ' }
+      }
+    );
     expect(screen.getByTestId('common-button')).toBeDisabled();
   });
 

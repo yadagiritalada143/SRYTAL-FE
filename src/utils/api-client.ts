@@ -17,7 +17,7 @@ export const logoutUser = async () => {
   const subdomain = pathnameParts[1];
   const userRole = pathnameParts[2];
 
-  let loginPath = `/`;
+  let loginPath = '/';
   if (subdomain && userRole) {
     loginPath = `/${subdomain}/${userRole}/login`;
   }

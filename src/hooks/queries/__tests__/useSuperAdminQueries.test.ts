@@ -47,9 +47,7 @@ describe('useSuperAdminQueries', () => {
 
   describe('useGetOrganizations', () => {
     it('fetches all organizations', async () => {
-      superAdminService().getOrganizations.mockResolvedValue([
-        { id: 'org1' }
-      ]);
+      superAdminService().getOrganizations.mockResolvedValue([{ id: 'org1' }]);
       const { wrapper } = createWrapper();
 
       const { result } = renderHook(() => useGetOrganizations(), { wrapper });
@@ -86,10 +84,9 @@ describe('useSuperAdminQueries', () => {
     it('does not fetch when enabled is false', async () => {
       const { wrapper } = createWrapper();
 
-      const { result } = renderHook(
-        () => useGetAllEmployeesBySuperAdmin('org1', false),
-        { wrapper }
-      );
+      renderHook(() => useGetAllEmployeesBySuperAdmin('org1', false), {
+        wrapper
+      });
 
       expect(
         superAdminService().getAllEmployeeDetailsBySuperAdmin
@@ -99,10 +96,7 @@ describe('useSuperAdminQueries', () => {
     it('does not fetch when the org id is an empty string', async () => {
       const { wrapper } = createWrapper();
 
-      const { result } = renderHook(
-        () => useGetAllEmployeesBySuperAdmin(''),
-        { wrapper }
-      );
+      renderHook(() => useGetAllEmployeesBySuperAdmin(''), { wrapper });
 
       expect(
         superAdminService().getAllEmployeeDetailsBySuperAdmin

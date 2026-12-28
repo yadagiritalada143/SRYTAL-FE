@@ -2,18 +2,30 @@ import { useQuery } from '@tanstack/react-query';
 import {
   getVisitorCount,
   getOrganizationConfig,
-  getTimesheetData
+  getTimesheetData,
+  getSeasonalTheme
 } from '@services/common-services';
 import { DateValue } from '@mantine/dates';
 
 export const commonQueryKeys = {
   visitorCount: ['visitorCount'] as const,
   organizationConfig: (orgName: string) => ['orgConfig', orgName] as const,
+  seasonalTheme: ['seasonalTheme'] as const,
   timesheetData: (
     startDate: DateValue,
     endDate: DateValue,
     employeeId?: string
   ) => ['timesheet', startDate, endDate, employeeId] as const
+};
+
+export const useGetSeasonalTheme = () => {
+  return useQuery({
+    queryKey: commonQueryKeys.seasonalTheme,
+    queryFn: getSeasonalTheme,
+    staleTime: 60 * 1000,
+    refetchOnWindowFocus: true,
+    retry: 1
+  });
 };
 
 export const useGetVisitorCount = () => {

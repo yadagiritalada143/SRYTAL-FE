@@ -322,7 +322,9 @@ describe('CodingQuestionViewer', () => {
       });
     });
 
-    expect(screen.getByText('1 / 2 tests passed')).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByText('1 / 2 tests passed')).toBeInTheDocument();
+    });
     expect(screen.getByText('Score: 62/100')).toBeInTheDocument();
     expect(screen.getByText('Sample 1')).toBeInTheDocument();
     expect(screen.getByText('Sample 2')).toBeInTheDocument();

@@ -1,4 +1,4 @@
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { MantineProvider } from '@mantine/core';
 import { BrowserRouter } from 'react-router-dom';
@@ -21,9 +21,7 @@ jest.mock('@hooks/queries/useUserQueries', () => ({
 }));
 
 jest.mock('@common/profile/profile', () => (props: any) => (
-  <div data-testid='profile'>
-    Profile - {props.details?.firstName}
-  </div>
+  <div data-testid='profile'>Profile - {props.details?.firstName}</div>
 ));
 
 jest.mock('@components/common/loaders/PremiumLoader', () => (props: any) => (
@@ -31,7 +29,7 @@ jest.mock('@components/common/loaders/PremiumLoader', () => (props: any) => (
 ));
 
 jest.mock('@components/common/button/CommonButton', () => ({
-  CommonButton: ({ children, onClick, ...props }: any) => (
+  CommonButton: ({ children, onClick }: any) => (
     <button onClick={onClick} data-testid='common-button'>
       {children}
     </button>

@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Box,
   Grid,
@@ -29,7 +29,7 @@ import { useAppTheme } from '@hooks/use-app-theme';
 import { CommonButton } from '../button/CommonButton';
 
 const PayslipList = () => {
-  const { themeConfig: theme, themeConfig: currentThemeConfig } = useAppTheme();
+  const { themeConfig: theme } = useAppTheme();
   const [userDetails, setUserDetails] = useState<EmployeeInterface | null>(
     null
   );

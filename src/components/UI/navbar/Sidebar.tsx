@@ -54,13 +54,16 @@ function SidebarMenu({ menu, organizationConfig, isLoading }: SidebarProps) {
   // Shared sidebar content (logo header, scrollable nav list, logout footer).
   const content = (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-      <div className={classes.header} style={{ ['--sidebar-border' as any]: `${c}1f` }}>
+      <div
+        className={classes.header}
+        style={{ ['--sidebar-border' as any]: `${c}1f` }}
+      >
         <OrgLogo
           logo={organizationConfig.organization_theme.logo}
           name={org}
-          width={150}
-          height={38}
-          style={{ borderRadius: 8 }}
+          width={186}
+          height={62}
+          style={{ borderRadius: 10 }}
         />
       </div>
 
@@ -69,16 +72,33 @@ function SidebarMenu({ menu, organizationConfig, isLoading }: SidebarProps) {
           ? Array.from({ length: 6 }).map((_, i) => (
               <div
                 key={i}
-                style={{ height: 44, borderRadius: 10, margin: '2px 0', background: `${c}0d` }}
+                style={{
+                  height: 44,
+                  borderRadius: 10,
+                  margin: '2px 0',
+                  background: `${c}0d`
+                }}
               />
             ))
           : menu.map(node => (
-              <SidebarNode key={node.key} node={node} org={org} color={c} bg={bg} onNavigate={close} />
+              <SidebarNode
+                key={node.key}
+                node={node}
+                org={org}
+                color={c}
+                bg={bg}
+                onNavigate={close}
+              />
             ))}
       </ScrollArea>
 
-      <div className={classes.footer} style={{ ['--sidebar-border' as any]: `${c}1f` }}>
-        <span style={{ fontSize: 12, color: `${c}99`, fontWeight: 500 }}>Sign out</span>
+      <div
+        className={classes.footer}
+        style={{ ['--sidebar-border' as any]: `${c}1f` }}
+      >
+        <span style={{ fontSize: 12, color: `${c}99`, fontWeight: 500 }}>
+          Sign out
+        </span>
         <LogoutButton handleLogout={handleLogout} />
       </div>
     </div>
@@ -105,7 +125,10 @@ function SidebarMenu({ menu, organizationConfig, isLoading }: SidebarProps) {
             className={classes.desktopOpen}
             onClick={() => setCollapsed(false)}
             aria-label='Open sidebar'
-            style={{ backgroundColor: bg, ['--sidebar-border' as any]: `${c}1f` }}
+            style={{
+              backgroundColor: bg,
+              ['--sidebar-border' as any]: `${c}1f`
+            }}
           >
             <IconLayoutSidebarLeftExpand size={22} color={c} />
           </UnstyledButton>
@@ -138,7 +161,10 @@ function SidebarMenu({ menu, organizationConfig, isLoading }: SidebarProps) {
           <div className={classes.backdrop} onClick={close} />
           <aside
             className={classes.mobilePanel}
-            style={{ backgroundColor: bg, ['--sidebar-border' as any]: `${c}1f` }}
+            style={{
+              backgroundColor: bg,
+              ['--sidebar-border' as any]: `${c}1f`
+            }}
           >
             <UnstyledButton
               className={classes.closeBtn}
@@ -164,7 +190,13 @@ interface SidebarNodeProps {
   onNavigate: () => void;
 }
 
-function SidebarNode({ node, org, color: c, bg, onNavigate }: SidebarNodeProps) {
+function SidebarNode({
+  node,
+  org,
+  color: c,
+  bg,
+  onNavigate
+}: SidebarNodeProps) {
   const navigate = useNavigate();
   const location = useLocation();
   const hasChildren = !!node.children?.length;
@@ -172,7 +204,10 @@ function SidebarNode({ node, org, color: c, bg, onNavigate }: SidebarNodeProps) 
 
   const isActive = !!node.url && location.pathname === `/${org}/${node.url}`;
   const childActive = useMemo(
-    () => node.children?.some(ch => ch.url && location.pathname === `/${org}/${ch.url}`),
+    () =>
+      node.children?.some(
+        ch => ch.url && location.pathname === `/${org}/${ch.url}`
+      ),
     [node.children, location.pathname, org]
   );
 
@@ -236,7 +271,15 @@ function SidebarNode({ node, org, color: c, bg, onNavigate }: SidebarNodeProps) 
         >
           <Icon size={17} stroke={highlight ? 2 : 1.7} />
         </span>
-        <span style={{ flex: 1, textAlign: 'left', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+        <span
+          style={{
+            flex: 1,
+            textAlign: 'left',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+            whiteSpace: 'nowrap'
+          }}
+        >
           {node.label}
         </span>
         {hasChildren && (
@@ -260,9 +303,17 @@ function SidebarNode({ node, org, color: c, bg, onNavigate }: SidebarNodeProps) 
           }}
         >
           <div style={{ overflow: 'hidden' }}>
-            <div style={{ padding: '4px 0 4px 22px', display: 'flex', flexDirection: 'column', gap: 2 }}>
+            <div
+              style={{
+                padding: '4px 0 4px 22px',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 2
+              }}
+            >
               {node.children!.map(child => {
-                const active = !!child.url && location.pathname === `/${org}/${child.url}`;
+                const active =
+                  !!child.url && location.pathname === `/${org}/${child.url}`;
                 return (
                   <UnstyledButton
                     key={child.key}
@@ -291,7 +342,13 @@ function SidebarNode({ node, org, color: c, bg, onNavigate }: SidebarNodeProps) 
                         flexShrink: 0
                       }}
                     />
-                    <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    <span
+                      style={{
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                        whiteSpace: 'nowrap'
+                      }}
+                    >
                       {child.label}
                     </span>
                   </UnstyledButton>

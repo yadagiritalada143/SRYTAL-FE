@@ -28,10 +28,7 @@ export const CommonDatePickerInput: React.FC<CommonDatePickerInputProps> = ({
 }) => {
   const { themeConfig } = useAppTheme();
   const effectiveActiveColor =
-    activeColor ||
-    themeConfig?.accentColor ||
-    themeConfig?.color ||
-    '#228be6';
+    activeColor || themeConfig?.accentColor || themeConfig?.color || '#228be6';
 
   const customGetDayProps = (date: any) => {
     const userDayProps = getDayProps ? getDayProps(date) : {};

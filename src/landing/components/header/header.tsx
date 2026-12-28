@@ -10,6 +10,7 @@ import {
 } from '@tabler/icons-react';
 import { ROLES } from '@constants';
 import { HashLink as Link } from 'react-router-hash-link';
+import { BrandLogo } from '@components/common/seasonal/BrandLogo';
 
 const dropdownStyles: React.CSSProperties = {
   backgroundColor: 'rgba(15, 23, 42, 0.95)',
@@ -72,10 +73,11 @@ const Header: React.FC = () => {
           className='flex items-center transition-transform duration-200 hover:scale-[1.02] focus:outline-none shrink-0'
           aria-label='SRYTAL Home'
         >
-          <img
-            src='/logo.jpg'
+          <BrandLogo
+            fallbackSrc='/logo.jpg'
             alt='SRYTAL Logo'
-            className='h-11 sm:h-12 md:h-14 w-auto max-w-[240px] sm:max-w-[290px] object-contain rounded-lg'
+            surface='dark'
+            className='h-12 sm:h-14 md:h-16 w-auto max-w-[260px] sm:max-w-[320px] object-contain rounded-lg'
           />
         </a>
 

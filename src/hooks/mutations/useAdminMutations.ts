@@ -38,9 +38,15 @@ import {
   deleteProgrammingLanguage,
   assignCourseToEmployee,
   updateCourseAssignmentDueDate,
-  unassignCourse
+  unassignCourse,
+  updateSeasonalThemeByAdmin
 } from '@services/admin-services';
 import { adminQueryKeys } from '../queries/useAdminQueries';
+import { commonQueryKeys } from '../queries/useCommonQueries';
+import {
+  SEASONAL_THEME_STORAGE_KEY,
+  SeasonalThemeConfig
+} from '@interfaces/seasonal-theme';
 import { AddEmployeeForm } from '@forms/add-employee';
 import { EmployeeUpdateForm } from '@forms/update-employee';
 import { AddPackageForm } from '@forms/add-package';
@@ -69,7 +75,7 @@ export const useUpdateEmployeeDetails = () => {
   return useMutation({
     mutationFn: (data: EmployeeUpdateForm) =>
       updateEmployeeDetailsByAdmin(data),
-    onSuccess: (_, variables) => {
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: adminQueryKeys.allEmployees });
     }
   });
@@ -324,6 +330,35 @@ export const useUnassignCourse = () => {
       queryClient.invalidateQueries({
         queryKey: adminQueryKeys.courseAssignmentDetail(courseAssignmentId)
       });
+    }
+  });
+};
+
+export const useUpdateSeasonalTheme = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (
+      payload: Omit<SeasonalThemeConfig, 'scope' | 'createdAt' | 'updatedAt'>
+    ) => updateSeasonalThemeByAdmin(payload),
+    onSuccess: response => {
+      if (response?.seasonalTheme) {
+        queryClient.setQueryData(
+          commonQueryKeys.seasonalTheme,
+          response.seasonalTheme
+        );
+        try {
+          localStorage.setItem(
+            SEASONAL_THEME_STORAGE_KEY,
+            JSON.stringify(response.seasonalTheme)
+          );
+        } catch {
+          // ignore storage errors
+        }
+      } else {
+        queryClient.invalidateQueries({
+          queryKey: commonQueryKeys.seasonalTheme
+        });
+      }
     }
   });
 };

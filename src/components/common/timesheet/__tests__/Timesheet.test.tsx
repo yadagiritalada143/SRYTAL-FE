@@ -1,7 +1,7 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MantineProvider } from '@mantine/core';
 import { BrowserRouter } from 'react-router-dom';
-import { RecoilRoot, MutableSnapshot } from 'recoil';
+import { RecoilRoot } from 'recoil';
 import { userDetailsAtom } from '@atoms/user';
 
 jest.mock('@services/common-services', () => ({

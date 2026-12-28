@@ -1,6 +1,4 @@
 import { Modal, ModalProps } from '@mantine/core';
-import { useRecoilValue } from 'recoil';
-import { useMemo } from 'react';
 
 import { toast } from 'react-toastify';
 import { useAppTheme } from '@hooks/use-app-theme';
@@ -15,11 +13,7 @@ export const StandardModal: React.FC<StandardModalProps> = ({
   onClose,
   ...props
 }) => {
-  const {
-    themeConfig: currentThemeConfig,
-    organizationConfig,
-    isDarkTheme
-  } = useAppTheme();
+  const { themeConfig: currentThemeConfig } = useAppTheme();
 
   const handleClose = () => {
     if (forceAction) {

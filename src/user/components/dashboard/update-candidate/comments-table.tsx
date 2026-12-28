@@ -6,8 +6,7 @@ import {
   Badge,
   ScrollArea,
   Divider,
-  Group,
-  Center
+  Group
 } from '@mantine/core';
 import React from 'react';
 import { PoolCandidatesComments } from '@interfaces/candidate';

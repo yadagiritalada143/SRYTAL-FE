@@ -5,6 +5,7 @@ import {
   IconBrandX,
   IconChevronRight
 } from '@tabler/icons-react';
+import { BrandLogo } from '@components/common/seasonal/BrandLogo';
 
 const SocialIcons = [
   {
@@ -51,9 +52,10 @@ const Footer: React.FC = () => {
               href='/'
               className='inline-block cursor-pointer transition-transform duration-300 ease-in-out hover:scale-105'
             >
-              <img
-                src='/logo.jpg'
+              <BrandLogo
+                fallbackSrc='/logo.jpg'
                 alt='SRYTAL Systems Logo'
+                surface='dark'
                 className='h-16 sm:h-20 w-auto max-w-[300px] rounded-xl shadow-md border border-slate-800/80'
               />
             </a>

@@ -20,12 +20,11 @@ jest.mock('@UI/Buttonsanimate/Button', () => (props: any) => (
 ));
 
 jest.mock('@utils/common/constants', () => ({
-  organizationEmployeeUrls: jest.fn((org) => `/${org}/employee`)
+  organizationEmployeeUrls: jest.fn(org => `/${org}/employee`)
 }));
 
 const Mentees = require('../mentees').default;
-const mockUseAppTheme =
-  jest.requireMock('@hooks/use-app-theme').useAppTheme;
+const mockUseAppTheme = jest.requireMock('@hooks/use-app-theme').useAppTheme;
 
 const qc = new QueryClient({
   defaultOptions: { queries: { retry: false }, mutations: { retry: false } }
@@ -68,9 +67,7 @@ describe('Mentees Component', () => {
       </Wrapper>
     );
 
-    expect(
-      document.querySelector('.mantine-Loader-root')
-    ).toBeInTheDocument();
+    expect(document.querySelector('.mantine-Loader-root')).toBeInTheDocument();
   });
 
   it('renders the title', () => {
@@ -149,9 +146,7 @@ describe('Mentees Component', () => {
     );
     fireEvent.change(searchInput, { target: { value: 'Ravi' } });
 
-    expect(
-      screen.getAllByText('Ravi Kumar').length
-    ).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('Ravi Kumar').length).toBeGreaterThanOrEqual(1);
   });
 
   it('shows no results message when search yields nothing', async () => {
@@ -172,9 +167,7 @@ describe('Mentees Component', () => {
     );
     fireEvent.change(searchInput, { target: { value: 'zzzzzzz' } });
 
-    expect(
-      screen.getByText('No search results found')
-    ).toBeInTheDocument();
+    expect(screen.getByText('No search results found')).toBeInTheDocument();
   });
 
   it('renders count buttons with task counts', async () => {
@@ -221,8 +214,6 @@ describe('Mentees Component', () => {
       ).toBeGreaterThanOrEqual(1);
     });
 
-    expect(
-      screen.getAllByText(/2025-04-25/).length
-    ).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/2025-04-25/).length).toBeGreaterThanOrEqual(1);
   });
 });

@@ -7,7 +7,8 @@ import {
   IconUserCheck,
   IconBuildingBank,
   IconLock,
-  IconCode
+  IconCode,
+  IconSnowflake
 } from '@tabler/icons-react';
 import { useMediaQuery } from '@mantine/hooks';
 import { useAppTheme } from '@hooks/use-app-theme';
@@ -106,6 +107,13 @@ const SettingsLayout = () => {
               leftSection={<IconCode size={16} stroke={1.8} />}
             >
               Programming Languages
+            </Tabs.Tab>
+
+            <Tabs.Tab
+              value='seasonal-effects'
+              leftSection={<IconSnowflake size={16} stroke={1.8} />}
+            >
+              Seasonal Theme
             </Tabs.Tab>
           </Tabs.List>
         </Tabs>

@@ -8,8 +8,12 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 let mockCompany: any = null;
 let mockIsLoading = true;
 let disclosureOpened = false;
-const mockDisclosureOpen = jest.fn(() => { disclosureOpened = true; });
-const mockDisclosureClose = jest.fn(() => { disclosureOpened = false; });
+const mockDisclosureOpen = jest.fn(() => {
+  disclosureOpened = true;
+});
+const mockDisclosureClose = jest.fn(() => {
+  disclosureOpened = false;
+});
 
 jest.mock('@hooks/queries/useUserQueries', () => ({
   useGetCompanyById: () => ({
@@ -70,7 +74,10 @@ jest.mock('@hooks/use-app-theme', () => ({
 jest.mock('@mantine/hooks', () => ({
   ...jest.requireActual('@mantine/hooks'),
   useMediaQuery: () => false,
-  useDisclosure: () => [disclosureOpened, { open: mockDisclosureOpen, close: mockDisclosureClose }]
+  useDisclosure: () => [
+    disclosureOpened,
+    { open: mockDisclosureOpen, close: mockDisclosureClose }
+  ]
 }));
 
 jest.mock('@components/common/loaders/DataView', () => (props: any) => (
@@ -89,7 +96,14 @@ jest.mock('@components/common/style-components/buttons', () => ({
 }));
 
 jest.mock('@components/common/button/CommonButton', () => ({
-  CommonButton: ({ children, onClick, type, disabled, loading, color }: any) => (
+  CommonButton: ({
+    children,
+    onClick,
+    type,
+    disabled,
+    loading,
+    color
+  }: any) => (
     <button
       type={type}
       onClick={onClick}
@@ -116,9 +130,7 @@ jest.mock('@components/UI/Models/base-model', () => ({
 }));
 
 jest.mock('../add-comment', () => (props: any) => (
-  <div data-testid='add-comment-section'>
-    AddComment - {props.companyId}
-  </div>
+  <div data-testid='add-comment-section'>AddComment - {props.companyId}</div>
 ));
 
 jest.mock('../comments', () => (props: any) => (
@@ -138,8 +150,16 @@ const sampleCompany = {
   companyName: 'Acme Corp',
   status: 'Created',
   primaryContact: { name: 'John', email: 'john@acme.com', phone: '1234567890' },
-  secondaryContact_1: { name: 'Jane', email: 'jane@acme.com', phone: '0987654321' },
-  secondaryContact_2: { name: 'Bob', email: 'bob@acme.com', phone: '5555555555' },
+  secondaryContact_1: {
+    name: 'Jane',
+    email: 'jane@acme.com',
+    phone: '0987654321'
+  },
+  secondaryContact_2: {
+    name: 'Bob',
+    email: 'bob@acme.com',
+    phone: '5555555555'
+  },
   comments: []
 };
 
@@ -170,9 +190,7 @@ describe('UpdateCompany', () => {
 
   it('renders page header while loading', () => {
     renderUpdateCompany();
-    expect(
-      screen.getByText('Update Company Details')
-    ).toBeInTheDocument();
+    expect(screen.getByText('Update Company Details')).toBeInTheDocument();
   });
 
   it('renders data view wrapper', () => {
@@ -203,14 +221,18 @@ describe('UpdateCompany', () => {
     };
     mockIsLoading = false;
     renderUpdateCompany();
-    expect(screen.getByTestId('comments-table')).toHaveTextContent('Comments: 1');
+    expect(screen.getByTestId('comments-table')).toHaveTextContent(
+      'Comments: 1'
+    );
   });
 
   it('renders empty comments table when no comments', () => {
     mockCompany = { ...sampleCompany, comments: [] };
     mockIsLoading = false;
     renderUpdateCompany();
-    expect(screen.getByTestId('comments-table')).toHaveTextContent('Comments: 0');
+    expect(screen.getByTestId('comments-table')).toHaveTextContent(
+      'Comments: 0'
+    );
   });
 
   it('populates form fields when company data is loaded', () => {
@@ -306,8 +328,8 @@ describe('UpdateCompany', () => {
     disclosureOpened = true;
     renderUpdateCompany();
     const deleteButtons = screen.getAllByText('Delete');
-    const disabledButtons = deleteButtons.filter(
-      (el) => el.closest('button')?.hasAttribute('disabled')
+    const disabledButtons = deleteButtons.filter(el =>
+      el.closest('button')?.hasAttribute('disabled')
     );
     expect(disabledButtons.length).toBeGreaterThanOrEqual(1);
   });
@@ -324,7 +346,7 @@ describe('UpdateCompany', () => {
 
     const deleteButtons = screen.getAllByText('Delete');
     const deleteBtn = deleteButtons.find(
-      (el) => !el.closest('button')?.hasAttribute('disabled')
+      el => !el.closest('button')?.hasAttribute('disabled')
     );
     fireEvent.click(deleteBtn!.closest('button')!);
 
@@ -348,12 +370,14 @@ describe('UpdateCompany', () => {
 
     const deleteButtons = screen.getAllByText('Delete');
     const deleteBtn = deleteButtons.find(
-      (el) => !el.closest('button')?.hasAttribute('disabled')
+      el => !el.closest('button')?.hasAttribute('disabled')
     );
     fireEvent.click(deleteBtn!.closest('button')!);
 
     await waitFor(() => {
-      expect(mockShowSuccessToast).toHaveBeenCalledWith('Company deleted successfully!');
+      expect(mockShowSuccessToast).toHaveBeenCalledWith(
+        'Company deleted successfully!'
+      );
       expect(mockNavigate).toHaveBeenCalledWith(-1);
     });
   });
@@ -373,7 +397,7 @@ describe('UpdateCompany', () => {
 
     const deleteButtons = screen.getAllByText('Delete');
     const deleteBtn = deleteButtons.find(
-      (el) => !el.closest('button')?.hasAttribute('disabled')
+      el => !el.closest('button')?.hasAttribute('disabled')
     );
     fireEvent.click(deleteBtn!.closest('button')!);
 
@@ -395,7 +419,7 @@ describe('UpdateCompany', () => {
 
     const deleteButtons = screen.getAllByText('Delete');
     const deleteBtn = deleteButtons.find(
-      (el) => !el.closest('button')?.hasAttribute('disabled')
+      el => !el.closest('button')?.hasAttribute('disabled')
     );
     fireEvent.click(deleteBtn!.closest('button')!);
 
@@ -416,7 +440,9 @@ describe('UpdateCompany', () => {
     };
     mockIsLoading = false;
     renderUpdateCompany();
-    expect(screen.getByTestId('comments-table')).toHaveTextContent('Comments: 2');
+    expect(screen.getByTestId('comments-table')).toHaveTextContent(
+      'Comments: 2'
+    );
   });
 
   it('handles company with no comments property', () => {
@@ -430,7 +456,9 @@ describe('UpdateCompany', () => {
     };
     mockIsLoading = false;
     renderUpdateCompany();
-    expect(screen.getByTestId('comments-table')).toHaveTextContent('Comments: 0');
+    expect(screen.getByTestId('comments-table')).toHaveTextContent(
+      'Comments: 0'
+    );
   });
 
   it('renders company name input as disabled', () => {

@@ -1,0 +1,1 @@
+import{K as e,j as t}from"./index-3OcsY-hI.js";import{I as r}from"./IconArrowLeft-1LoTmzy_.js";import{C as s}from"./CommonButton-CL_elvMX.js";const c=({id:o})=>{const a=e();return t.jsx(s,{variant:"default",leftSection:t.jsx(r,{size:16}),onClick:()=>{localStorage.setItem("id",o),a(-1)},children:"Back"})};export{c as B};
